@@ -65,6 +65,18 @@ Filled in as the steps need them: the table, what it is (with the whitepaper's s
 | `gDoorClipLeftX`/`gDoorClipRightX` | `7106` | 72 | per view slot, (left, right) pixels the sliding leaves (levels 4-6) are clipped to: one interleaved table, as `gViewPosX`/`Y`; slot 13's are 40 and 136 |
 | `gDoorShapeSet` | `716E` | 32 | per wall type, the first of its three door shape slots: 0, or 3 for types 13 to 22 and 31 |
 | `gDoorLiftStep` … `gDoorSplitFrom30` | `718E` | 24 | by distance, how far a door moves a step and the fixed offset of types 30 and 31 (stuck doors): lift (levels 1-3, 7-9, 12), slide (4-6), split (10-11). The port reads the six as one block |
+| `gMonsterRectsA`, `B`, `C` | `6930`, `69C0`, `6A50` | 48 each read | the six rectangles each monster shape loader cuts from its sheet, (x in columns, y, width in columns, height); A's and B's tables run to 18 entries, the loaders read six (5.12.8). The level file's loader byte indexes `LoadLevel`'s handler array A, B, C (level 1: kobold B, leech A; level 4: spider C, its sheet `SPIDER1`) |
+| `gMonsterTypes` | `1A3B` | 594 | 22 monster types of 27 bytes (`src/EOB.H` `MonsterType`); the view reads `m0E` bit 1 (steps with a mirrored picture) and `m15` (1: types 1, 9 and 20, the front, back and attack shapes drawn lower) |
+| `gMonsterYAdjust` | `7015` | 3 | by shrink steps, how much lower an `m15` 1 type is drawn: 20, 12, 4 |
+| `gIconPictureIndex` | `181F` | 90 | an item's icon to its picture: 0 to 13 on `ITEML1`, 15 to 37 on `ITEMS1` (5.12.9) |
+| `gCellPosL1`, `gCellPosS1` | `64F8`, `6534` | 60, 120 | the `ITEML1` and `ITEMS1` (and `THROWN`) pictures' places, (x in columns, y) |
+| `gCellDX`, `gCellSize1`, `gCellSize2` | `65AC`, `65B0`, `65B8` | 4, 8, 8 | per size, the y below a picture's place (0, 24, 40, 56) and its (width in columns, height): 64 × 24 to 16 × 8, and half as wide on `ITEMS1` |
+| `gItemScaleFrame` | `6F98` | 16 | per view row (farthest first) and position, the item size drawn, -1 none: the largest only in the party's own row's far quarters |
+| `gNicheItemY` | `6FA8` | 6 | per view row, the foot of an item in a wall niche (37, 49, 56) |
+| `gItemJitter` | `6FAE` | 16 | an item's offset by its index: x from `index & 7` (times 2), y from `(index >> 1) & 7` |
+
+The anchors of the party's own cell (slot 16) lie past `gViewPosX`/`Y`'s end: `DrawSlotItems` reads them from ds:1E75 on (the bytes of
+`gDoorButtonXBias` and `g1E77`), (50, 120) and (126, 120) for the far quarters, with 0x58 and 0x7C added.
 
 The view's piece list (`BuildViewBlockMap`'s 25 placements, whitepaper 5.12.4) is code, not a table: `View.md` (R2) transcribes it from
 `src/EOV4.C`.

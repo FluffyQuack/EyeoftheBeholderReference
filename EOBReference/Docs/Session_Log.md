@@ -46,3 +46,6 @@ The dated evidence trail of the reference, one entry per session, newest last.
 * Every level's mazes use only types their level defines, apart from 1, 2 and level 1's 53 (the port's `Docs/Port-Findings.md`, step 3).
 * Level 1's start faces type 69 (no wall set, decoration 39): the cave-in, drawn over the cells beyond (`Art.md` §3).
 * The door tables (`Tables.md` §4) and what each level's doors are (`Art.md` §4), read for the port's door leaves.
+* The monster and item tables (`Tables.md` §4), read for the port's monsters and items: the loader byte indexes the handler array A, B,
+  C; the party's own cell's item anchors lie past `gViewPosX`/`Y`'s end, at (50, 120) and (126, 120); the kinds drawn lower (`m15` 1)
+  are types 1, 9 and 20.

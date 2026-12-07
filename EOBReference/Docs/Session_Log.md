@@ -72,3 +72,10 @@ The dated evidence trail of the reference, one entry per session, newest last.
 * Read as the original reads: MODIFY's hit points use the words after `gStatMin` and `gStatMax`; a class's -1 starting item reads
   `gStartItems[-1]`; `EditTextField`'s cursor never blinks.
 
+## 2026-12-07 — the port's step 7
+
+* `LoadLevel`'s part in the state and the level states (LEVELS.TMP: the maze's sides LCW-packed into 4B0h, then the 30 monsters), read
+  for the port's `EOB-Map`; the port's encoder writes a stream the original's decoder reads.
+* The cell scripts (122E) read for the port's `EOB-Script`: an instruction-length walk written from the handlers decodes the twelve files'
+  script areas as whitepaper 5.5.2 and 5.5.6 count them (52,449 bytes, 7,054 instructions, the opcodes' counts), and level 1's stairs
+  (cell 2F2h) run as 5.5.5 describes them (`Tables.md` §4, step 7).

@@ -143,3 +143,13 @@ Character generation's (overlay 0) and the rules it rolls with. The names are fa
 
 `206B:0000` and the like are far data in EOB.EXE's image: file offset 2800h + 206B0h. `gStatMin` and `gStatMax` (ds:DD04, ds:DC98) are
 six words each, and MODIFY's seventh field (the hit points) reads the word after each, where the dice's limits are kept.
+
+### Step 7, levels and scripts
+
+The cell scripts' (unit 122E). Their handlers' template (`5A4D`) and the wall handlers' (`5A18`) are step 4's rows.
+
+| Table | `ds` or address | Size | What |
+|---|---|---:|---|
+| `gLaunchPositions` | `5A40` | 8 | `LAUNCH`'s place in the cell, indexed by two of its bytes (`v2 * 2 + v3`) |
+| `ShowTextOp`'s control buffer | `5A48` | 5 | 06h, 21h, 02h, 21h, 0: the text's two attributes, set from the script's two bytes and then back to the saved ones |
+| `gIconPictureIndex` | `181F` | 90 | an item icon's picture; `STEAL ITEM` takes only items whose picture is 0Fh or more (the small ones, ITEMS1) |

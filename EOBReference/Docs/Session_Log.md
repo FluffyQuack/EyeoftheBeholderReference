@@ -49,3 +49,11 @@ The dated evidence trail of the reference, one entry per session, newest last.
 * The monster and item tables (`Tables.md` §4), read for the port's monsters and items: the loader byte indexes the handler array A, B,
   C; the party's own cell's item anchors lie past `gViewPosX`/`Y`'s end, at (50, 120) and (126, 120); the kinds drawn lower (`m15` 1)
   are types 1, 9 and 20.
+
+## 2026-12-07 — the port's step 4
+
+* The tables the state, the input and the handlers start from (`Tables.md` §4): the generators' states, `gEffects`, the wall handlers'
+  and the opcodes' templates (far pointers into 1414 and 122E, which the port resolves to its handlers), the keyboard driver's tables in
+  its code segment.
+* The keyboard driver's held-key bitmap is 16 bytes, and its "flags" at 1AAD:0204 to 0207 are the modifier keys' bytes of it; its Caps
+  Lock test reads an unset CH (the port's `Docs/Port-Findings.md`, step 4).

@@ -80,3 +80,26 @@ The anchors of the party's own cell (slot 16) lie past `gViewPosX`/`Y`'s end: `D
 
 The view's piece list (`BuildViewBlockMap`'s 25 placements, whitepaper 5.12.4) is code, not a table: `View.md` (R2) transcribes it from
 `src/EOV4.C`.
+
+### Step 4, the state, the fiber and the clocks
+
+| Table | `ds` or address | Size | What |
+|---|---|---:|---|
+| `rand`'s state | `8784` | 4 | the C runtime's generator, 1 in the image (5.16.1) |
+| `g8484` | `8484` | 3 | `RandomByte`'s state, 34h 12h 76h (5.16.1) |
+| `gMiddleButtonBits` | `8132` | 2 | what a held middle button makes of the buttons: 2, the right one |
+| `gEffects` | `5BA8` | 256 | the 16 timed effects, 16 bytes each: the handler's far pointer (eight handlers of unit 1414), the period, the expiry, the argument, `sub`, `active`. The periods: blink 9, projectiles 3, the four monster groups 20 (expiries 0, 7, 14, 14), the six characters' effects 50, the door 5, the animated walls 10, food 1080, the monsters' draw offsets 25 (5.16.3) |
+| `DispatchWallHandler`'s template | `5A18` | 40 | ten far handlers (122E): door button, wall script, type up, type down, force door, unpryable door, three empty, niche |
+| `RunCellScript`'s template | `5A4D` | 104 | the 26 opcodes' far handlers, opcode FFh first (5.5) |
+| `kKeyBitMasks` | `1AAD:000C` | 8 | a key code's bit in a bitmap byte |
+| `kExtendKeys` and its maps | `1AAD:004C` | 48 | the E0 scancodes the INT 9 handler searches (16 found; the 17th byte, the map's first, never matches), each one's key code at +10h and the keypad key it folds onto at +20h (3.6.3) |
+| `kScanToKey` | `1AAD:0186` | 89 | scancodes 00h to 58h to key codes (3.6.3) |
+| `kKeyBitTable1`, `2` | `1AAD:01DF`, `01EF` | 16 each | the key codes Caps Lock and Num Lock shift |
+| `kSpecialKeys` | `1AAD:0219` | 9 | the modifier keys the readers skip (the last, 80h, never matches) |
+| `kUnshiftedCodes`, `kShiftedCodes` | `1AAD:02DB`, `0319` | 62 each | `TranslateKey`'s ASCII for key codes 00h to 3Dh |
+| `kKeypadCodes`, `kCtrlFnCodes` | `1AAD:0357`, `037A` | 35, 20 | key codes 4Bh to 6Dh, without and with Num Lock |
+| `kScanList677`, `kModeList685` | `1AAD:0677`, `0685` | 14 each | `GetKeyState`'s keys and the key that shares each one's place |
+
+The keyboard driver keeps its tables in its own code segment: `1AAD:xxxx` is file offset 2800h + 1AAD0h + xxxx. The bytes eob-decomp
+names `kKeyFlag204` to `207` are the held-key bitmap's bytes 5 to 8 (`kKeyDownBits`, 1AAD:01FF, is 16 bytes), so the modifiers the
+handler puts in an event come from the keys held.

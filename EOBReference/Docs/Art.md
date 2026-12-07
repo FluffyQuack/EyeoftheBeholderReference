@@ -40,6 +40,10 @@ are split among BRICK1, BRICK2 and BRICK3), so a record cut from the wrong sheet
 
 Open (step 3): whether every record that appears on a front wall has an entry 1; how the side-only ones (if any) are treated.
 
+The port (step 3) paints each type's chain's entry 1 into the wall's texture where `DrawSlotDecorations` puts it for the wall straight
+ahead (slot 13). A type with no wall set and decorations (set 0) is its decorations alone: level 1's start faces type 69, decoration 39,
+the cave-in.
+
 ## 4. Doors
 
 `DOOR.CPS` (one sheet for every level, through the level's palette) holds the eight door styles' leaves at three distances and their

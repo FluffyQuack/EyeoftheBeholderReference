@@ -38,3 +38,10 @@ The dated evidence trail of the reference, one entry per session, newest last.
 * `gDoorStepBase`'s entries 30 and 31 are `1E` and `1F`, not 0. `Tables.md` §4.
 * The port's readers check every file against `Vectors/formats/files.csv` and every table against `Vectors/tables/tables.csv`, with 0
   failures (the port's `Docs/Port-Findings.md`, step 2).
+
+## 2026-12-07 — the port's step 3, first part
+
+* The port's camera fixed (`View.md` §2): focal 160, first boundary 1.25 cells, eye 0.6, walls 0.9. The item and monster anchors straight
+  ahead lie in the cell's near half (`View.md` §3).
+* Every level's mazes use only types their level defines, apart from 1, 2 and level 1's 53 (the port's `Docs/Port-Findings.md`, step 3).
+* Level 1's start faces type 69 (no wall set, decoration 39): the cave-in, drawn over the cells beyond (`Art.md` §3).

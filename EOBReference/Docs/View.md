@@ -44,9 +44,16 @@ with **half-widths 64, 40, 24 and 16 pixels**, centred on x = 88.
 The port's camera (step 3) is fitted to these numbers, with the choice between square and tall pixels made with the presentation (the
 plan presents at 4:3, so tall). The calibration test compares the projected rest-pose rectangles with the table in §1.
 
+**The port's camera (step 3, `Source/EOB/EOB-Camera.h`)**: focal length 160 pixels a cell, the first boundary 1.25 cells from the eye
+(the eye 0.75 cell behind the cell's middle), eye 0.6 cell above the floor, walls 0.9 cell high, tall pixels. The nearest wall projects
+exactly onto `front1`'s 24–152 × 8–104; the boundaries two, three and four rows ahead at half-widths 35.6, 24.6 and 19.3 (the art's 40,
+24, 16). The port's `Camera` test checks it.
+
 ## 3. Things in the cells
 
 From the tables (`Tables.md`, step 3's): each of the 18 slots has five anchors, the four quarters of the cell and its centre
 (`gViewPosX`/`gViewPosY`, plus `0x58` for x and `0x7C` for y as `DrawSlotItems` adds them; `DrawSlotMonsters` adds `0x7F` for y). For
 the cell straight ahead (slot 13) they are (66, 89), (110, 89), (61, 102), (115, 102) and the centre (88, 94); three rows ahead (slot 3),
-(80, 61), (96, 61), (78, 65), (98, 65) and (88, 63) (whitepaper 5.12.8). They are the floor positions the calibration also checks.
+(80, 61), (96, 61), (78, 65), (98, 65) and (88, 63) (whitepaper 5.12.8). They are the floor positions of the things in a cell. Through the port's camera they are not the cell's quarters: the
+positions straight ahead project back to about 0.22 cell either side of the middle and 0.04 and 0.38 cell into the cell (the near half),
+the item and monster anchors being where their pictures stand, not the quarters' middles. Step 3's items and monsters take them up.

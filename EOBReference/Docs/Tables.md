@@ -178,3 +178,23 @@ The original's view (overlay 4) and its data, besides the step 3 rows the viewer
 | `gForceDoorRoll` | `59B0` | 20 words | by strength, the 1d20 that forces a door |
 | `gDoorFirstWallType`, `gDoorButtonIndex` | `59D8`, `59F8` | 32 each | a door's type to its closed type, and to its button's shape |
 | `gOppositeSide` | `547E` | 4 | per direction, the side facing back (`StepIfOpen`) |
+
+### Step 9, items and the inventory
+
+The inventory, the character sheet, the item names and the flight of thrown things (0BD2, 0ACD, 1547, 1414).
+
+| Table | `ds` or address | Size | What |
+|---|---|---:|---|
+| `gStatNames`, `gBaseClassNames` | `1195`, `1219` | 6 far pointers each | the character sheet's ability names, and each class slot's name |
+| `gMageSpellNames`, `gClericSpellNames` | `1278`, `12E0` | 26, 25 far pointers | a scroll's spell, 0 none |
+| `gInvSlotX`, `gInvSlotY` | `17CE`, `1804` | 27 words, 27 | a member's 27 item slots on the inventory |
+| `gInvSlotKind`, `gInvSlotBoxSize` | `3875`, `3890` | 27, 3 | each slot's kind (0 a slot, 1 the quiver, shown by its count, 2 a ring) and each kind's box |
+| `gSlotItemMask` | `1C8D` | 35 words | per slot, the item types' slot bits (ItemType +0) it takes |
+| `gHandSplitY` | `36B0` | 6 words | per member, the y between its two hands' boxes on the members' panel |
+| `gViewToCellPos` | `1A1B` | 16 | per facing and throwing box, the place in the cell a thrown thing starts from |
+| `gNextPosByDir` | `5CAB` | 16 | per direction and place, a thing in flight's next place (80h: in the next cell) |
+| `gInfoBoxLeft` to `gInfoBoxBottom` | `5D39` to `5D48` | 3 words, 3, 3 words, 3 | the character sheet's three boxes |
+| `gFoodBarColours` | `5D29` | 3 | the food bar by hunger |
+| `gRingNames`, `gPotionNames`, `gWandNames` | `37B4`, `37E1`, `3837` | 45, 86, 62 | NUL-separated, walked by `SkipStrings` (0D1C:07A7) for "Ring of …", "Potion of …", "Wand of …" |
+| `gPotionFeelings` | `3893` | 103 | NUL-separated, "%s feels %s!" by the potion |
+| `gWandSpells` | `38FA` | 7 | a wand's spell by its kind |

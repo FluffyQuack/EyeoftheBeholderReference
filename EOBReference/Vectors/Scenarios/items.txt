@@ -1,0 +1,22 @@
+ticks:20 shot:title
+DOWN ticks:5 ENTER ticks:40 shot:chargen
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 A ticks:5 ENTER ticks:20 RIGHT ticks:10
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 B ticks:5 ENTER ticks:20 DOWN ticks:10
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 C ticks:5 ENTER ticks:20 LEFT ticks:10
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 D ticks:5 ENTER ticks:20
+shot:party P ticks:200 shot:play
+mouse:40,110 ticks:2 click:40,110 ticks:5 shot:rock-taken
+mouse:200,25 ticks:2 click:200,25 ticks:5 shot:inventory
+mouse:189,66 ticks:2 click:189,66 ticks:5 shot:rock-in-pack
+click:189,66 ticks:5 shot:rock-from-pack
+mouse:197,19 ticks:2 click:197,19 ticks:5 shot:inventory-closed
+KP9 ticks:10 mouse:130,85 ticks:2 click:130,85 ticks:5 shot:dropped-ahead
+click:130,85 ticks:5 shot:picked-ahead
+KP7 ticks:10 KP7 ticks:10 mouse:40,30 ticks:2 click:40,30 ticks:1 shot:thrown
+ticks:20 shot:landed
+mouse:40,110 ticks:2 click:40,110 ticks:5 shot:picked-again
+KP9 ticks:10
+mouse:232,36 ticks:2 click:232,36 ticks:5 shot:in-hand
+mouse:200,25 ticks:2 click:200,25 ticks:5 mouse:300,155 ticks:2 click:300,155 ticks:5 shot:character-sheet
+click:300,155 ticks:5 mouse:197,19 ticks:2 click:197,19 ticks:5 shot:end
+quit

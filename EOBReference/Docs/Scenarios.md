@@ -9,7 +9,7 @@ loose fidelity (`Clone_Decisions.md` row 2) the comparison is by screenshots and
 
 Written as drive files (`../Vectors/Scenarios/<name>.txt`) when the step that first plays them is reached: the port's drive file and its
 key names exist from step 1, and a scenario's keys can only be checked against a port that reaches its screens. Written so far (2026-12-07, the port's
-step 8): `title`, `new_party` and `walk_level1`. A drive file plays alone, so a scenario that starts from another begins with that one's
+step 9): `title`, `new_party`, `walk_level1` and `items`. A drive file plays alone, so a scenario that starts from another begins with that one's
 commands; the pointer's commands (`mouse:X,Y`, `click:X,Y`, `rclick:X,Y`, in the game's 320 × 200 pixels) came with step 8.
 
 | Scenario | From | What it does | What it checks | Step |
@@ -17,7 +17,7 @@ commands; the pointer's commands (`mouse:X,Y`, `click:X,Y`, `rclick:X,Y`, in the
 | `title` | the start | the title picture and the menu, each entry highlighted | the title menu | 6 |
 | `new_party` | `title` | START A NEW PARTY; four characters made with fixed choices (race, class, alignment, portrait, name), rolls kept; PLAY | character generation, the play screen's first frame | 6 |
 | `walk_level1` | `new_party` | on level 1 from the start cell (490, facing north): steps forward, back and sideways, turns both ways, a blocked step into a wall ("You can't go that way."), the first door (cell 1AEh) opened by its lever (on the wall at 1ADh, reached from 1CDh) and walked through | movement, `MoveParty`'s scripts, doors, wall clicks | 8 |
-| `items` | `walk_level1` | an item on the floor picked up, put in the inventory, dropped in the cell ahead, thrown, picked up again; the character sheet opened | items, the inventory, throwing | 9 |
+| `items` | `new_party` | at the start (1EAh), one of the two rocks at the party's feet picked up ("Rock taken."), put in a backpack slot of the first member's inventory and taken out, dropped in the cell ahead (facing east) and picked up, thrown at the wall to the west (a throw at the cave-in ahead is taken by its wall instead: "Fallen rocks block the way."), picked up again at the party's feet, put in the off hand; the character sheet opened | items, the inventory, throwing | 9 |
 | `fight` | `walk_level1` | the first kobolds met: attacked with both hands of the front rank until they die; a hit taken | monsters, combat, the hit flash | 10 |
 | `spell` | a saved game with a mage and a cleric | a spell memorised at camp, rest, cast (Magic Missile; Cure Light Wounds) | the camp, resting, casting, the spell's animation | 11 |
 | `save_load` | `walk_level1` | saved at the camp menu, the game quit, loaded from the title menu | `EOBDATA.SAV` and `LEVELS.TMP` | 12 |

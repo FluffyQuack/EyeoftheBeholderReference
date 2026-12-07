@@ -87,3 +87,11 @@ The dated evidence trail of the reference, one entry per session, newest last.
   step 8). `gViewPosX`/`gViewPosY`'s readers run past its 138 words into `gDoorButtonXBias` and on.
 * The first scenario drive files (`Vectors/Scenarios/`): `title`, `new_party`, `walk_level1`. Level 1's first door is opened by the lever
   on 1ADh's south wall, whose script toggles it.
+
+## 2026-12-07 — the port's step 9
+
+* The item units read for the port's `EOB-Inventory`: 0BD2 (names, the slots, using, throwing), 0ACD's item and member buttons,
+  `RedrawMember`'s inventory and character sheet (1547:0991) and the flight of thrown things (1414:003E to 0285); their tables
+  (`Tables.md` §4, step 9). Slot 16 is the quiver, a list shown by its count. The play screen's list has the view's box before the
+  floor's and the throwing boxes, so a click on a wall whose handler takes it never throws.
+* The `items` scenario's drive file (`Vectors/Scenarios/items.txt`), from `new_party`: level 1's start cell has two rocks.

@@ -95,3 +95,12 @@ The dated evidence trail of the reference, one entry per session, newest last.
   (`Tables.md` §4, step 9). Slot 16 is the quiver, a list shown by its count. The play screen's list has the view's box before the
   floor's and the throwing boxes, so a click on a wall whose handler takes it never throws.
 * The `items` scenario's drive file (`Vectors/Scenarios/items.txt`), from `new_party`: level 1's start cell has two rocks.
+
+## 2026-12-07 — the port's step 10
+
+* The monster unit 08E6 and the combat unit 0DE8 read for the port's `EOB-Combat`, with 1414's members' timed effects and 0A72's rules;
+  their tables (`Tables.md` §4, step 10). Modes 5 and 6 take their turns from `gTurnForMode1To3`'s last two bytes (`gTurnForMode5To6[mode]`
+  reads past its three). `RunRecordAttack` tests members 5 and 6 for the back rank: the seventh record's status byte is the high byte of
+  `gLevelTimerSteps` (ds:FB33).
+* The `fight` scenario's drive file (`Vectors/Scenarios/fight.txt`), from `walk_level1`'s moves: the wandering kobold of 18Fh meets the
+  party at the first door. Level 1's monsters: kobolds (type 0) and, further on, type 1.

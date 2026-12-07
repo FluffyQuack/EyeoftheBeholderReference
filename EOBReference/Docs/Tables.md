@@ -198,3 +198,24 @@ The inventory, the character sheet, the item names and the flight of thrown thin
 | `gRingNames`, `gPotionNames`, `gWandNames` | `37B4`, `37E1`, `3837` | 45, 86, 62 | NUL-separated, walked by `SkipStrings` (0D1C:07A7) for "Ring of …", "Potion of …", "Wand of …" |
 | `gPotionFeelings` | `3893` | 103 | NUL-separated, "%s feels %s!" by the potion |
 | `gWandSpells` | `38FA` | 7 | a wand's spell by its kind |
+
+### Step 10, monsters and combat
+
+The monsters (08E6), the party's attacks, experience and saving throws (0DE8, 0A72, 0D1C).
+
+| Table | `ds` or address | Size | What |
+|---|---|---:|---|
+| `gHitGainPerStep`, `gHitLevelsPerStep` | `3610`, `3614` | 4, 4 | by combat group (`gClassCombatGroup`), the to-hit gained every so many levels |
+| `gStrHitBonus`, `gStrPctHitSteps`, `gStrPctHitBonus` | `3439`, `3430`, `3435` | 26, 5, 4 | the strength's to-hit bonus, and exceptional strength's steps and bonuses (the fifth step reads `gStrHitBonus[0]`) |
+| `gStrDamageBonus`, `gStrPctDamageSteps`, `gStrPctDamageBonus` | `345C`, `3453`, `3458` | 24, 5, 4 | the same for damage; strengths 24 and 25 read on into `gDexMissileBonus` |
+| `gDexMissileBonus` | `3474` | 21 words | the dexterity's bonus to hit with thrown and shot things |
+| `gSaveTables` | `3406` | 6 far pointers | per base class, its saving throws' table in the block `337A` to `3406` (rows of `gSaveRowLength`, by level over `gSaveLevelStep`, capped at `gSaveMaxLevel`) |
+| `gSaveMaxLevel`, `gSaveLevelStep`, `gSaveRowLength` | `341E`, `3424`, `342A` | 6 each | |
+| `gConSaveBonus` | `54F6` | 20 | the constitution's bonus to some saves |
+| `gExpTables` | `35BC` | 6 far pointers | per base class, its experience thresholds (longs, -1 ends) in the block `34D0` to `35BC` |
+| `gDirCellOffset` | `1790` | 4 | a step's change to a cell's number |
+| `gLauncherAmmoType` | `5536` | 8 | a launcher's ammunition's item type, by the launcher's type less 7 |
+| `gFrontLeftPosByDir` to `gProjectileHitOrder` | `31F2` to `3303` | 08E6's data | the monsters' quarters and searches, the bosses' spells, the turns by mode, the front halves, the sides and members a swing picks, the targets of a blow and a thing in flight |
+
+`DirectionFromPoints` (17A6:0314) picks its direction from 16 bytes at `7FBC` by the four bits of where the second cell lies; the
+port keeps them in its code.

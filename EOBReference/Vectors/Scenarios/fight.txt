@@ -1,0 +1,22 @@
+ticks:20
+DOWN ticks:5 ENTER ticks:40
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 A ticks:5 ENTER ticks:20 RIGHT ticks:10
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 B ticks:5 ENTER ticks:20 DOWN ticks:10
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 C ticks:5 ENTER ticks:20 LEFT ticks:10
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 D ticks:5 ENTER ticks:20
+P ticks:200
+KP9 ticks:10 UP ticks:10 UP ticks:10 UP ticks:10 UP ticks:10
+KP7 ticks:10 UP ticks:10 KP4 ticks:10
+mouse:88,42 ticks:2 click:88,42 ticks:43
+KP6 ticks:10 UP ticks:10 UP ticks:10 shot:through
+ticks:60 shot:met ticks:150 shot:struck1 ticks:150 shot:struck2
+rclick:225,16 ticks:3 rclick:297,16 ticks:3 shot:blow1a rclick:225,34 ticks:3 rclick:297,34 ticks:30 shot:blow1b
+rclick:225,16 ticks:3 rclick:297,16 ticks:3 shot:blow2a rclick:225,34 ticks:3 rclick:297,34 ticks:30 shot:blow2b
+rclick:225,16 ticks:3 rclick:297,16 ticks:3 shot:blow3a rclick:225,34 ticks:3 rclick:297,34 ticks:30 shot:blow3b
+rclick:225,16 ticks:3 rclick:297,16 ticks:3 shot:blow4a rclick:225,34 ticks:3 rclick:297,34 ticks:30 shot:blow4b
+rclick:225,16 ticks:3 rclick:297,16 ticks:3 shot:blow5a rclick:225,34 ticks:3 rclick:297,34 ticks:30 shot:blow5b
+rclick:225,16 ticks:3 rclick:297,16 ticks:3 shot:blow6a rclick:225,34 ticks:3 rclick:297,34 ticks:30 shot:blow6b
+rclick:225,16 ticks:3 rclick:297,16 ticks:3 shot:blow7a rclick:225,34 ticks:3 rclick:297,34 ticks:30 shot:blow7b
+rclick:225,16 ticks:3 rclick:297,16 ticks:3 shot:blow8a rclick:225,34 ticks:3 rclick:297,34 ticks:30 shot:blow8b
+ticks:100 shot:after
+quit

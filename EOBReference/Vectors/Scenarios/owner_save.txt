@@ -1,0 +1,8 @@
+ticks:20
+ENTER ticks:100 shot:loaded
+KP9 ticks:10 shot:turned
+UP ticks:10 shot:step
+KP7 ticks:10 shot:back
+mouse:304,187 ticks:2 click:304,187 ticks:30 shot:camp
+ESC ticks:30 shot:left
+quit

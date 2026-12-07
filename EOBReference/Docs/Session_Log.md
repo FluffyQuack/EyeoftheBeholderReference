@@ -113,3 +113,11 @@ The dated evidence trail of the reference, one entry per session, newest last.
   `DecayMemberState`'s, so resting never eats; the port fixes both (its `Bug-Fixes.md`, 4 and 8).
 * The `spell` and `camp` scenarios' drive files (`Vectors/Scenarios/`), from `title`: the party is made in them (the plan's saved game
   waits for step 12). A new party starts with 5000 experience: its mage is level 3 and memorises two first-level spells and one second.
+
+## 2026-12-07 — the port's step 12
+
+* Overlay 3's `SaveGame` and `LoadGame` read for the port's `EOB-Save`. The owner's `EOBDATA.SAV` (level 12, six characters, two of them
+  joined, with negative `portraitIndex`) reads into the port's structs and writes back the same bytes but for the portraits' far
+  pointers (+33h of each record) and the item types' padding byte (+0Dh). `gLevelFlags` and `gGameFlags` are 13 longs from ds:FBD4.
+* The `save_load` and `owner_save` drive files (`Vectors/Scenarios/`). `save_load` writes over the save in `Data/EOB/`: the port keeps
+  the file it first replaces as `EOBDATA.BAK`.

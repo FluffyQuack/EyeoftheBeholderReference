@@ -21,9 +21,9 @@ commands; the pointer's commands (`mouse:X,Y`, `click:X,Y`, `rclick:X,Y`, in the
 | `fight` | `walk_level1` | the first kobold met beyond the first door (1AEh): it swings at the party a while (a hit taken), then both hands of the front rank strike until it dies | monsters, combat, the hit flash | 10 |
 | `spell` | `title` | a party made with a mage (B) and a cleric (C); at the camp two Magic Missiles memorised, Bless and Cure Light Wounds prayed for, the party rested ("C gained Bless.", "B memorized Magic Missile.", "All characters are fully rested."); Magic Missile cast from B's spell book at the cave-in ahead, Cure Light Wounds from C's holy symbol on A | the camp, memorising and praying, resting, the spell panel, casting, a target picked | 11 |
 | `camp` | `title` | the same party; the camp's Preferences (bar graphs off), Game Options, Drop Character refused ("You cannot have less than four characters."), Load Game's Yes/No box answered No, Exit | the camp's menus, their keys, the boxes | 11 |
-| `save_load` | `walk_level1` | saved at the camp menu, the game quit, loaded from the title menu | `EOBDATA.SAV` and `LEVELS.TMP` | 12 |
+| `save_load` | `new_party` | two steps; saved at the camp ("Game saved."), a turn, loaded at the camp (facing as saved), Quit Game | `EOBDATA.SAV` written and read in the original's format; the camp's Game Options | 12 |
 | `stairs` | a saved game on level 1 by the stairs | down to level 2 and back | level loading, the level states | 7, 8 |
-| `owner_save` | the owner's own `EOBDATA.SAV` | loaded; a few steps | an existing save loads | 12 |
+| `owner_save` | the saved game in `Data/EOB/` (the owner's own, or `save_load`'s) | LOAD GAME IN PROGRESS from the title menu; a turn, a step, the camp opened and left | an existing save loads, its faces (OUTTAKE's for the characters who joined) | 12 |
 
 Each check of the plan's *additions change nothing* rule (step 16) plays its scenarios twice, with the Classic view and 0 ms animations
 and with the 3D view and 200 ms ones, and compares the port's state digests at every game tick.

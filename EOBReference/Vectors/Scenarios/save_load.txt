@@ -1,0 +1,20 @@
+ticks:20 shot:title
+DOWN ticks:5 ENTER ticks:40 shot:chargen
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 A ticks:5 ENTER ticks:20 RIGHT ticks:10
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 B ticks:5 ENTER ticks:20 DOWN ticks:10
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 C ticks:5 ENTER ticks:20 LEFT ticks:10
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 D ticks:5 ENTER ticks:20
+shot:party P ticks:200 shot:play
+UP ticks:10 UP ticks:10 KP9 ticks:10 shot:before
+mouse:304,187 ticks:2 click:304,187 ticks:30
+DOWN ticks:5 DOWN ticks:5 DOWN ticks:5 DOWN ticks:5 DOWN ticks:5 ENTER ticks:20
+DOWN ticks:5 ENTER ticks:20 shot:ask_save ENTER ticks:20 shot:saved ticks:40
+ESC ticks:20 ESC ticks:30 shot:after_camp
+KP7 ticks:10 UP ticks:10 shot:moved
+mouse:304,187 ticks:2 click:304,187 ticks:30
+DOWN ticks:5 DOWN ticks:5 DOWN ticks:5 DOWN ticks:5 DOWN ticks:5 ENTER ticks:20
+ENTER ticks:20 shot:ask_load ENTER ticks:60 shot:loaded
+mouse:304,187 ticks:2 click:304,187 ticks:30
+DOWN ticks:5 DOWN ticks:5 DOWN ticks:5 DOWN ticks:5 DOWN ticks:5 ENTER ticks:20
+DOWN ticks:5 DOWN ticks:5 DOWN ticks:5 ENTER ticks:20 shot:ask_quit ENTER ticks:20
+quit

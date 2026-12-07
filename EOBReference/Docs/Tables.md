@@ -153,3 +153,22 @@ The cell scripts' (unit 122E). Their handlers' template (`5A4D`) and the wall ha
 | `gLaunchPositions` | `5A40` | 8 | `LAUNCH`'s place in the cell, indexed by two of its bytes (`v2 * 2 + v3`) |
 | `ShowTextOp`'s control buffer | `5A48` | 5 | 06h, 21h, 02h, 21h, 0: the text's two attributes, set from the script's two bytes and then back to the saved ones |
 | `gIconPictureIndex` | `181F` | 90 | an item icon's picture; `STEAL ITEM` takes only items whose picture is 0Fh or more (the small ones, ITEMS1) |
+
+### Step 8, moving in the dungeon
+
+The original's view (overlay 4) and its data, besides the step 3 rows the viewer already read.
+
+| Table | `ds` or address | Size | What |
+|---|---|---:|---|
+| `gRightSideByDir`, `gLeftSideByDir` | `1995`, `1999` | 4 each | per facing, the cell side on the party's right and left |
+| `gViewSlotCenterX`, `gViewSlotRow` | `19E5`, `1A09` | 18 words, 18 | per view slot, its cell's middle in the view and its row (0 the farthest) |
+| `gSpanWallClip`, `gSpanDoorClip` | `6B82`, `6CC6` | 18 × 18, 18 × 18 × 2 | per slot and each of the 18 cells' front wall: how a wall narrows the slot's visible columns (-40 not at all, -41 wholly; positive the right edge, negative the left) and a door's (left, right) |
+| `gItemClipSlot` | `6F86` | 18 | per slot, the slot whose span an item behind a door is clipped to |
+| `gWallFaces`, `gWallOffsets` | `7018`, `70A8` | 36 far pointers, 36 | per slot two faces: far pointers to `gViewFrontSide`, `gViewRightSide` or `gViewLeftSide` (ds:A9C6, EFB9, EFD0) or null; the decoration entry plus one, negative mirrored |
+| `gProjectileX` to `gProjectileFlip` | `71A6` to `7262` | 72, 16, 72, 20, 4, 4, 16 | the flying things' places, sizes, order and mirroring; `gProjectileX` is indexed up to 71 and runs on into the next bytes |
+| `gTeleporterLeftOffset`, `gTeleporterTopY` | `7272`, `7275` | 3 each | per distance, the teleporter's sparkles' base |
+| `gViewDrawOrder` | `7278` | 18 | the slots in the order drawn, far to near |
+| `gCompassX`, `gCompassY` | `728A`, `7290` | 3 words each | the compass's three parts |
+| `gHitFlashRemap` | `1CD3` | 16 | the colours a monster that is hit flashes in |
+| `gItemThrownShape` | `1D07` | 90 | per item picture and side (going away; coming at +45), its THROWN row, -1 none |
+| `gCellBytes` | `20AB:0000` | 6 × 26 | per teleporter picture, its 13 sparkles' (x, y) |

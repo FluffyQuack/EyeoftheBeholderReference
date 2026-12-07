@@ -45,3 +45,22 @@ the four drivers and the fonts are the same in all three. Evidence: EOB64's `doc
 overlay data ("FBOV", whitepaper 2.3). DGROUP is paragraph `212E` of the load module, so **`ds:XXXX` is file offset `0x23AE0 + XXXX`**
 (checked: "M's Acid Arrow" at `ds:2A54`, file `0x26534`, as EOB64's diff places it). DGROUP's initialised data ends at `ds:8A56`; the rest
 of it (the live records) is zeros in the file (whitepaper 3.4.1). `Tables.md` lists what the port reads from it.
+
+## 4. The formats (R2)
+
+The layouts are the whitepaper's 4.1 to 4.4 and eob-decomp's readers (`../eob-decomp/tools/re/pak.py`, `wwfmt.py`, `eobfmt.py`), which
+`../Tools/formats.py` and `../Tools/art.py` use. `../Vectors/formats/files.csv` lists every file of the six PAKs and the two fonts
+(195), v1.7's, with its raw size and CRC-32, its packed format and its decoded size and CRC-32: 131 files of format 4 (LCW), 5 of
+format 1 (12-bit LZW: the EGA wall-set sheets `BRICK1-3.EGA`, `BLUE.EGA`, `DROW.EGA`), 59 not packed. What the port's readers must
+know beyond the whitepaper:
+
+* **`EOBTITLE.CMP`'s stream runs past its size** (to 74,627 bytes; its declared size is 64,000): a decoder stops at the declared size,
+  as the game's does (1D9A:0013), and the picture is damaged after its first 99 rows in every known copy (whitepaper 4.2).
+* **An LCW fill or copy can run past the declared size** in that file: the port's decoder clamps every command to the space left.
+* **`ITEMRMP.EGA`** has no Westwood header: its 1,600 bytes are the table itself (100 rows of 16 colours).
+* **`EOBDATA4.PAK` lists seven `.COL` files twice** (`ORB`, `PALETTE`, `TITLE-V`, `TOWRMAGE`, `WESTWOOD`, `WTRDP2`, `ZOOMTUNL`),
+  and the two copies of each are the same bytes, so which one a reader takes does not matter. `EOBPAL.COL` is in both `EOBDATA2.PAK`
+  and `EOBDATA4.PAK`.
+* `.VMP`/`.EMP` are not packed: a u16 count (2,916) and the words.
+* `.PAL`/`.COL` are 768 bytes of 6-bit VGA values; some `.PAL` entries have the top two bits set, which the DAC ignores (mask with
+  `0x3F`).

@@ -15,3 +15,17 @@ The dated evidence trail of the reference, one entry per session, newest last.
   Arrow" at `ds:2A54`. `Tools/tables.py` indexes 518 initialised DGROUP definitions of `src/` into `Vectors/tables/tables.csv` with
   v1.7's CRCs; `Tables.md`. Found: `gViewPosX[1]`/`gViewPosY[137]` are one interleaved table; `gDoorStepBase` is per wall type (32
   bytes), not per family.
+
+## 2026-12-07 — R2 and R3
+
+* **R2, formats.** `Tools/formats.py` (eob-decomp's `pak.py` and `wwfmt.py`, imported from the copy): `Vectors/formats/files.csv`, the
+  195 files of v1.7's six PAKs and the two fonts with raw and decoded sizes and CRCs; 131 LCW, 5 LZW, 59 not packed. `EOBTITLE.CMP`'s
+  stream runs to 74,627 bytes past its 64,000: cut at its size, as the game's decoder does. `EOBDATA4.PAK`'s seven doubled `.COL`
+  entries are the same bytes. `GameLayout.md` §4.
+* **R2, art.** `Tools/art.py` writes 421 PNGs into the git-ignored `Work/art/`: each wall set's background and its six sets of nine
+  pieces, each decoration sheet's records, every picture. Looked at BRICK's: sets 1 and 2 walls, 3 the door frame (front pieces only),
+  4 and 5 the staircases, 6 a carved arch; the background has no flat floor. `Art.md`.
+* **R2, view.** From `BuildViewBlockMap`'s 25 placements: every piece's screen rectangle; the four boundaries ahead at half-widths 64,
+  40, 24, 16; the floor's edges on `y = 40 + half-width` exactly (horizon 40, floor half a cell below the eye); the widths best fitted by
+  a pinhole with the first boundary 1.2–1.4 cells from the eye (worst error ~5 px). `View.md`.
+* **R3.** `Scenarios.md`: the nine scenarios, their checks and the steps that write them.

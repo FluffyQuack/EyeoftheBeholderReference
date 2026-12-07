@@ -19,11 +19,11 @@ it adds to or corrects the whitepaper.
 | Document | Owns | State |
 | --- | --- | --- |
 | [`eob-decomp_Import.md`](./eob-decomp_Import.md) | The copy of eob-decomp: its commit, what was taken and left out, the rule that it is not edited, which game it describes | Done (R0) |
-| [`GameLayout.md`](./GameLayout.md) | The install, the versions, the executable's layout, and every format's layout and reader | §1–§3 done (R0, R1); the formats (§4 on) in R2 |
+| [`GameLayout.md`](./GameLayout.md) | The install, the versions, the executable's layout, and every format's layout and reader | Done (R0–R2): §1–§3 the files, versions, executable; §4 the formats and their vectors |
 | [`Tables.md`](./Tables.md) | The tables the port reads from `EOB.EXE`: where, how big, what, by step | The index done (R1); step 3's tables listed |
-| `Art.md` | What each piece of art is: the `.VMP` rectangles of each wall set, the decorations' entries, the doors, the monsters' shapes, the items; the art questions of the 3D view | R2 |
-| `View.md` | The original view's geometry: each wall piece's screen rectangle at each slot, the floor, item and missile positions; the camera calibration's input | R2 |
-| `Scenarios.md` | The scenarios (drive files) the port's play checks run | R3 |
+| [`Art.md`](./Art.md) | What each piece of art is: the `.VMP` rectangles of each wall set, the decorations' entries, the doors, the monsters' shapes, the items; the art questions of the 3D view | R2 done: the wall sets, the floor and ceiling, the decorations; doors and monsters listed, their rectangles when step 3 reads them |
+| [`View.md`](./View.md) | The original view's geometry: each wall piece's screen rectangle at each slot, the floor, item and missile positions; the camera they imply | R2 done |
+| [`Scenarios.md`](./Scenarios.md) | The scenarios (drive files) the port's play checks run | R3: the list; each drive file written at the step that first plays it |
 | [`Clone_Decisions.md`](./Clone_Decisions.md) | **Not an owner**: every deliberate-deviation question, with the owner's decision | Rows 1–17 decided 2026-12-07 |
 | [`Session_Log.md`](./Session_Log.md) | The dated evidence trail, one entry per session | Current |
 
@@ -34,8 +34,8 @@ it adds to or corrects the whitepaper.
 | [`../../../Docs/Port-Plan.md`](../../../Docs/Port-Plan.md) | The plan: phase R, the steps |
 | [`../../../Docs/Initial-Findings.md`](../../../Docs/Initial-Findings.md) | The survey the plan rests on |
 | `../eob-decomp/` | The one-time copy of eob-decomp, read and never edited |
-| `../Tools/` | The tools: `decomp_copy.py` (the copy's check), `install_data.py` (the game's files into the port), `tables.py` (the executable's tables) |
-| `../Vectors/` | What the tools write and the port's tests read: `decomp/files.csv`, `install/manifest.csv`, `tables/tables.csv` |
+| `../Tools/` | The tools: `decomp_copy.py` (the copy's check), `install_data.py` (the game's files into the port), `tables.py` (the executable's tables), `formats.py` (the formats' vectors; `--extract` every file), `art.py` (the art dumps) |
+| `../Vectors/` | What the tools write and the port's tests read: `decomp/files.csv`, `install/manifest.csv`, `tables/tables.csv`, `formats/files.csv` |
 | `../Work/` | What the tools write from the game's files (dumps, art): git-ignored, never committed |
 
 ## Running the checks
@@ -45,5 +45,6 @@ From `Reference/EOBReference/`:
 ```
 py -3 Tools/decomp_copy.py
 py -3 Tools/tables.py
+py -3 Tools/formats.py
 py -3 Tools/install_data.py "<the install>" --check
 ```

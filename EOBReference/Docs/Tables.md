@@ -55,7 +55,7 @@ Filled in as the steps need them: the table, what it is (with the whitepaper's s
 | `gMonsterFramesMirrorStep`, `gMonsterFrames` | `6FC1`, `6FE1` | 32 each | the monster drawing by walk phase and facings (5.12.8) |
 | `gMonsterDrawOrder` | `7001` | 20 | per facing, the order of a cell's five positions (5.12.8) |
 | `gWallXBias` | `70CC` | 36 | per slot, the decorations' x bias (5.12.6) |
-| `gDoorStepBase` | `714E` | 32 | per wall type 0 to 31, its door family's first type (3, 8, 13 or 18; 0 for a non-door), so a door's position is `type - gDoorStepBase[type]`, 0 closed to 4 open (5.12.7; `src/EOV4.C:982`) |
+| `gDoorStepBase` | `714E` | 32 | per wall type 0 to 31, its door family's first type (3, 8, 13 or 18 for types 3 to 22; 0 for types 0 to 2 and 23 to 29; **30 and 31 hold themselves**, `1E` and `1F`, in v1.7), so a door's position is `type - gDoorStepBase[type]`, 0 closed to 4 open (5.12.7; `src/EOV4.C:982`) |
 
 The view's piece list (`BuildViewBlockMap`'s 25 placements, whitepaper 5.12.4) is code, not a table: `View.md` (R2) transcribes it from
 `src/EOV4.C`.

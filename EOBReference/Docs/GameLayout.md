@@ -39,6 +39,15 @@ the four drivers and the fonts are the same in all three. Evidence: EOB64's `doc
 
 **So eob-decomp's code is v1.7's code**, function for function and address for address (`eob-decomp_Import.md`).
 
+**But eob-decomp's data is 1.9.2's** where the patch changed it (found in step 2, 2026-12-07). Its pinned inputs
+(`../eob-decomp/re/inputs.toml`) are the patched `EOBDATA3.PAK`, `EOBDATA4.PAK` and `EOBDATA6.PAK` (`EOBDATA6.PAK` 316,962 bytes, the
+manifest's 1.9.2 row), so the whitepaper's figures for `ITEM.DAT` and the patched mazes are 1.9.2's. The executable agrees with v1.7's
+files: its file table records `ITEM.DAT` at 9,601 bytes (whitepaper 3.4, which reads the mismatch as the table's). **v1.7's `ITEM.DAT`**
+(9,601 bytes; counted with eob-decomp's `eobfmt.items`): **448 records and 95 names** (1.9.2: 432 and 98); **363 records on the maps**
+(1.9.2: 350), by level 1 to 12: 14, 28, 38, 33, 28, 44, 38, 31, 41, 16, 23, 29 (1.9.2: 15, 26, 38, 30, 28, 45, 37, 30, 32, 17, 23, 29).
+`ITEMTYPE.DAT` is 57 types in both. A number the whitepaper takes from `ITEM.DAT`, `LEVEL1-4.MAZ` or `LEVEL9.MAZ` is checked against
+v1.7's file before the port relies on it.
+
 ## 3. The executable
 
 `EOB.EXE` is an MZ executable (header `0x280` paragraphs, `0x2800` bytes) with a 201,552-byte load image, followed by Borland's VROOMM

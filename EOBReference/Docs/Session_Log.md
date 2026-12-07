@@ -29,3 +29,12 @@ The dated evidence trail of the reference, one entry per session, newest last.
   40, 24, 16; the floor's edges on `y = 40 + half-width` exactly (horizon 40, floor half a cell below the eye); the widths best fitted by
   a pinhole with the first boundary 1.2–1.4 cells from the eye (worst error ~5 px). `View.md`.
 * **R3.** `Scenarios.md`: the nine scenarios, their checks and the steps that write them.
+
+## 2026-12-07 — the port's step 2
+
+* **eob-decomp's data is 1.9.2's** where the patch changed it (`re/inputs.toml` pins the patched `EOBDATA6.PAK`, 316,962 bytes): the
+  whitepaper's `ITEM.DAT` figures are 1.9.2's. v1.7's, counted with eob-decomp's `eobfmt.items`: 448 records, 95 names, 363 on the maps.
+  `GameLayout.md` §2.
+* `gDoorStepBase`'s entries 30 and 31 are `1E` and `1F`, not 0. `Tables.md` §4.
+* The port's readers check every file against `Vectors/formats/files.csv` and every table against `Vectors/tables/tables.csv`, with 0
+  failures (the port's `Docs/Port-Findings.md`, step 2).

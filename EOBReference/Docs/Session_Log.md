@@ -141,3 +141,15 @@ The dated evidence trail of the reference, one entry per session, newest last.
 * `SOUND.DAT`'s block is 0x32DB bytes, more than `EOB.EXE`'s loader reads (0x32C8) but within the room its driver segment has (0x352E), and
   `I_TEXT.ASM`'s three changes from `E_TEXT.ASM` change nothing, so the intro's music runs on the game's driver.
 * The `intro` drive file (`Vectors/Scenarios/`), played with `-eobintro`.
+
+## 2026-12-07 — the port's step 14, overlay 5
+
+* `src/EOV5.C`'s data read from `EOB.EXE` v1.7 at the addresses it gives (ds:7298 to 7D00), with the port's tables: `gCharPool`'s nine
+  records, `gYesNoMenu`, `gOuttakeCellRects`, `DrawCharPortrait`'s templates (ds:7B77), `gMenuRowX`, `gMenuRowYOffset`, `gStrCancel`, the
+  menus' 24 strings (ds:7BA6) and `gPortalAnimScript`.
+* The `.INF` trigger table is a u16 count, then five-byte entries (cell, flag, offset). A byte scan of the scripts for `E6` followed by a
+  mode and an opcode, placed by that table, gives candidates for the `OVERLAY` calls, not a list (a disassembler would settle which are
+  real). Verified: level 4's 1B0h (mode 0, the injured dwarf) and level 5's 14Fh (mode 1, Armun, entered facing east) open their panels;
+  level 12's 21Ch, read by hand, runs mode 9 (the ending) on entry when a monster is in 23Ch.
+* GOG's crack (file offset 39C47h) is the `jz` after `FindWordPanel`'s `strcmp`: GOG's game asks the word and takes any answer.
+* The `panels`, `panels_item` and `panels_letter` drive files (`Vectors/Scenarios/`); the first two with `-eobstart:`.

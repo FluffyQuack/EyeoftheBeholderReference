@@ -9,7 +9,7 @@ loose fidelity (`Clone_Decisions.md` row 2) the comparison is by screenshots and
 
 Written as drive files (`../Vectors/Scenarios/<name>.txt`) when the step that first plays them is reached: the port's drive file and its
 key names exist from step 1, and a scenario's keys can only be checked against a port that reaches its screens. Written so far (2026-12-07, the port's
-step 14): `title`, `new_party`, `walk_level1`, `items`, `fight`, `spell`, `camp`, `save_load`, `owner_save` and `intro`. A drive file plays alone, so a scenario that starts from another begins with that one's
+step 14): `title`, `new_party`, `walk_level1`, `items`, `fight`, `spell`, `camp`, `save_load`, `owner_save`, `intro`, `panels`, `panels_item` and `panels_letter`. A drive file plays alone, so a scenario that starts from another begins with that one's
 commands; the pointer's commands (`mouse:X,Y`, `click:X,Y`, `rclick:X,Y`, in the game's 320 × 200 pixels) came with step 8.
 
 | Scenario | From | What it does | What it checks | Step |
@@ -25,6 +25,9 @@ commands; the pointer's commands (`mouse:X,Y`, `click:X,Y`, `rclick:X,Y`, in the
 | `stairs` | a saved game on level 1 by the stairs | down to level 2 and back | level loading, the level states | 7, 8 |
 | `owner_save` | the saved game in `Data/EOB/` (the owner's own, or `save_load`'s) | LOAD GAME IN PROGRESS from the title menu; a turn, a step, the camp opened and left | an existing save loads, its faces (OUTTAKE's for the characters who joined) | 12 |
 | `intro` | the start, with `-eobintro` (a driven run skips the intro without it) | the Westwood card; a key (its wait ends, the AND card comes); ESC among the cards; the title menu | the intro's skip rules (whitepaper 5.15.2): a key ends one wait, ESC the rest, the running card finishing first; in the original, the oracle's `intro-skip` session | 14 |
+| `panels` | `new_party`, with `-eobstart:4:190:2` (level 4, north of the injured dwarf, facing south) | a step into 1B0h; Talk (its MORE box), Tend his wounds, the long answer over a MORE box, yes; the play screen | overlay 5's encounter panel: the OUTTAKE figure, TEXT.DAT's messages, the menus by mouse, the scroll hook's MORE, Taghor joining (his face, his record's 3 of 58 hit points) | 14 |
+| `panels_item` | `new_party`, with `-eobstart:5:14F:1` (level 5, Armun's cell, facing east) | a step east and back into 14Fh; by Enter: Hear proposal over four MORE boxes, Help him, the gift, Dohrum's question, yes | the item panel: the first entry confirmed by key, the items laid on the floor, Dohrum joining | 14 |
+| `panels_letter` | `new_party` | the Commission and Letter of Marque taken from the first member's pack (slot 2) into the off hand, the inventory closed, the hand right-clicked; its two pages read by Enter | `UseItemPanel`: TEXT.DAT's message 46 in the view, the view's MORE box, the play screen restored | 14 |
 
 Each check of the plan's *additions change nothing* rule (step 16) plays its scenarios twice, with the Classic view and 0 ms animations
 and with the 3D view and 200 ms ones, and compares the port's state digests at every game tick.

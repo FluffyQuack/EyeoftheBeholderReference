@@ -1,0 +1,15 @@
+ticks:20 shot:title
+DOWN ticks:5 ENTER ticks:40 shot:chargen
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 A ticks:5 ENTER ticks:20 RIGHT ticks:10
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 B ticks:5 ENTER ticks:20 DOWN ticks:10
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 C ticks:5 ENTER ticks:20 LEFT ticks:10
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 D ticks:5 ENTER ticks:20
+shot:party P ticks:100 shot:play
+UP ticks:20 shot:dwarf
+mouse:150,143 ticks:2 click:150,143 ticks:10 shot:talk
+mouse:300,193 ticks:2 click:300,193 ticks:10 shot:tend-menu
+mouse:100,143 ticks:2 click:100,143 ticks:10 shot:join-ask
+mouse:300,193 ticks:2 click:300,193 ticks:10 shot:join-yesno
+mouse:100,138 ticks:2 click:100,138 ticks:10 shot:joined-text
+mouse:300,193 ticks:2 click:300,193 ticks:20 shot:joined
+quit

@@ -1,0 +1,61 @@
+# Eye of the Beholder — the executable's tables
+
+The port reads the game's static tables from the player's `EOB.EXE` instead of transcribing them (`../../../Docs/Port-Plan.md`,
+*Implementation conventions*): the text stays out of the source, and v1.7's and 1.9's values come with their files.
+
+## 1. Where a table is
+
+`ds:XXXX` is file offset `0x23AE0 + XXXX` in `EOB.EXE` (`GameLayout.md` §3), in every version: the 1.9 patch changed values, not places.
+
+## 2. The index
+
+`../Vectors/tables/tables.csv`, written by `../Tools/tables.py --write` from eob-decomp's `src/`: every initialised DGROUP definition
+(518, 35,270 bytes), one row each:
+
+| Column | What |
+|---|---|
+| `name` | eob-decomp's name |
+| `ds`, `file` | its DGROUP address and its file offset in `EOB.EXE` |
+| `bytes` | the distance to the next indexed definition: its size, plus any pad byte and any unnamed data (string pools) after it |
+| `declared` | the size its type and dimensions give, where the element's size is plain (blank for structs: their sizes are in `src/EOB.H`) |
+| `type`, `dims` | as eob-decomp declares it |
+| `crc32` | of v1.7's `bytes` bytes: the port's tests check that a table was read from the right place |
+| `where` | the definition's file and line in `../eob-decomp/src/` |
+
+`py -3 Tools/tables.py` checks the index against the source and v1.7's `EOB.EXE`; `py -3 Tools/tables.py --dump NAME` prints a table's
+bytes.
+
+## 3. Things to know when reading one
+
+* **Declared sizes that understate a table.** eob-decomp sometimes declares only the first element of a table its code indexes past:
+  `gViewPosX[1]` (`ds:1D61`) and `gViewPosY[137]` (`ds:1D63`) are **one** table of 138 interleaved (x, y) words, indexed
+  `(slot * 5 + position) * 2` for x and `+ 1` for y (whitepaper 5.12.8). 26 rows have `bytes` larger than `declared` by more than a pad
+  byte; for each the port reads the extent the code uses, and this section lists it when a step meets it.
+* **Far pointers** (`char far`, `void far`, `struct … far`) hold segment:offset values of the load module (relocated by DOS at load).
+  The port does not read them as data: what they point to is named by the definition's initialiser in `src/`.
+* **Structs** are byte-packed (Turbo C++ without `-a`); their layouts are `src/EOB.H` and `../eob-decomp/re/fields.toml`.
+
+## 4. The tables by step
+
+Filled in as the steps need them: the table, what it is (with the whitepaper's section), and how the port reads it.
+
+### Step 3, the level viewer
+
+| Table | `ds` | Size | What |
+|---|---|---:|---|
+| `gWallVmpSet` | `1879` | 70 | per wall type, its `.VMP` wall set (0 none); the level script redefines types (5.12.2) |
+| `gWallDecorHead` | `18BF` | 70 | per wall type, its first decoration record (5.12.6) |
+| `gWallHandlerIndex` | `1905` | 70 | per wall type, its script handler |
+| `gWallTypeFlags` | `194B` | 70 | per wall type: bit 0 passable, 2 monsters may pass (stored toggled), 3 door, 4 open, 5 closed, 7 see past (5.12.2) |
+| `gNearSideByDir` | `1991` | 4 | per facing, the cell side facing the party |
+| `gViewCellOffsets` | `199D` | 72 | per facing, the 18 view cells' offsets from the party's cell (5.12.2) |
+| `gViewRelativePos` | `1A2B` | 16 | a cell position rotated into the party's frame (5.12.8) |
+| `gViewPosX`/`gViewPosY` | `1D61` | 276 | per slot, five (x, y) anchors: the four quarters and the centre (5.12.8) |
+| `gMonsterShrinkSteps` | `6FBE` | 3 | per row, the monster shrink steps (5.12.8) |
+| `gMonsterFramesMirrorStep`, `gMonsterFrames` | `6FC1`, `6FE1` | 32 each | the monster drawing by walk phase and facings (5.12.8) |
+| `gMonsterDrawOrder` | `7001` | 20 | per facing, the order of a cell's five positions (5.12.8) |
+| `gWallXBias` | `70CC` | 36 | per slot, the decorations' x bias (5.12.6) |
+| `gDoorStepBase` | `714E` | 32 | per wall type 0 to 31, its door family's first type (3, 8, 13 or 18; 0 for a non-door), so a door's position is `type - gDoorStepBase[type]`, 0 closed to 4 open (5.12.7; `src/EOV4.C:982`) |
+
+The view's piece list (`BuildViewBlockMap`'s 25 placements, whitepaper 5.12.4) is code, not a table: `View.md` (R2) transcribes it from
+`src/EOV4.C`.

@@ -1,0 +1,12 @@
+#Eye of the Beholder's reference (EOBReference/), checked out at Reference/ in the EyeoftheBeholder repository. The game's files are
+#not here at all: they are the module's copy in the repository's final/Data/EOB/ (Tools/install_data.py)
+
+#What the tools write from the game's files (the art dumps, decoded files): derived from the game, never committed
+/EOBReference/Work/
+
+#The tools' builds and output
+*.exe
+*.o
+*.obj
+*.bin
+__pycache__/

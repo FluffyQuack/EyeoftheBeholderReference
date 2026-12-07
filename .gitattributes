@@ -1,0 +1,4 @@
+# Normalise line endings: text files are LF in the repository, and checked out as core.autocrlf says
+* text=auto
+*.pdf binary
+*.png binary

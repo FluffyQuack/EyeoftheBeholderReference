@@ -1,0 +1,519 @@
+name,ds,file,bytes,declared,type,dims,crc32,where
+gCgaIconRemap,ds:0090,0x23B70,14,4,unsigned char,[4],3a1176bb,E07A9.C:294
+gTandySelected,ds:009E,0x23B7E,1,,unsigned char,,d202ef8d,D07C8.C:106
+gRegions,ds:009F,0x23B7F,224,,struct Region,[14],ecba4c5c,D07C8.C:107
+gPanels,ds:017F,0x23C5F,128,,struct Panel,[8],308a535c,D07C8.C:123
+gFiles,ds:01FF,0x23CDF,3876,,struct FileEntry,[204],1c510da5,D07C8.C:134
+g1123,ds:1123,0x24C03,24,24,unsigned,[12],f2c478e6,D07C8.C:341
+gFrameTable,ds:113B,0x24C1B,4,4,unsigned far,[1],c9490ff9,D07C8.C:342
+gCgaMapDefault,ds:113F,0x24C1F,30,30,char,[30],f7d0bc73,D07C8.C:343
+gAbilityAbbrevs,ds:115D,0x24C3D,2,2,unsigned char,[2],eae621c7,D07C8.C:348
+gClassSlotCount,ds:115F,0x24C3F,15,15,signed char,[15],e837720d,D07C8.C:349
+gClassCombatGroup,ds:116E,0x24C4E,15,15,signed char,[15],fc8a9e3d,D07C8.C:350
+g117D,ds:117D,0x24C5D,24,24,char far,[6],a2c1aedc,D07C8.C:353
+gStatNames,ds:1195,0x24C75,24,24,char far,[6],a8b287f3,D07C8.C:354
+gRaceNames,ds:11AD,0x24C8D,48,48,char far,[12],fffbffbf,D07C8.C:357
+gClassNames,ds:11DD,0x24CBD,60,60,char far,[15],6b771fca,D07C8.C:361
+gBaseClassNames,ds:1219,0x24CF9,24,24,char far,[6],72de8d0a,D07C8.C:366
+gClassBaseBits,ds:1231,0x24D11,15,15,signed char,[15],3ef77355,D07C8.C:369
+gAlignmentNames,ds:1240,0x24D20,56,56,char far,[14],e0ca3562,D07C8.C:370
+gMageSpellNames,ds:1278,0x24D58,104,104,char far,[26],7aa999c9,D07C8.C:375
+gClericSpellNames,ds:12E0,0x24DC0,100,100,char far,[25],9006f912,D07C8.C:381
+gSpells,ds:1344,0x24E24,475,,struct Spell,[25],ca018e53,D07C8.C:394
+gClericSpells,ds:151F,0x24FFF,532,,struct Spell,[28],e7990787,D07C8.C:421
+g1733,ds:1733,0x25213,24,24,char far,[6],ebeb9731,D07C8.C:452
+gHitDieSlot0,ds:174B,0x2522B,15,15,signed char,[15],24fde90e,D07C8.C:459
+gHitDieSlot1,ds:175A,0x2523A,15,15,signed char,[15],ae367ba8,D07C8.C:462
+gHitDieSlot2,ds:1769,0x25249,15,15,signed char,[15],06834826,D07C8.C:463
+gConHitPointBonus,ds:1778,0x25258,24,24,signed char,[24],47c91d28,D07C8.C:464
+gDirCellOffset,ds:1790,0x25270,62,62,signed char,[62],edca3f19,D07C8.C:467
+gInvSlotX,ds:17CE,0x252AE,54,54,int,[27],8412d3fa,D07C8.C:472
+gInvSlotY,ds:1804,0x252E4,27,27,unsigned char,[27],5a41d780,D07C8.C:476
+gIconPictureIndex,ds:181F,0x252FF,90,90,signed char,[90],83c8e2df,D07C8.C:480
+gWallVmpSet,ds:1879,0x25359,70,70,unsigned char,[70],566d4462,D07C8.C:486
+gWallDecorHead,ds:18BF,0x2539F,70,70,signed char,[70],c9916aec,D07C8.C:491
+gWallHandlerIndex,ds:1905,0x253E5,70,70,unsigned char,[70],9e9ef8a2,D07C8.C:496
+gWallTypeFlags,ds:194B,0x2542B,70,70,signed char,[70],fcfb2fbb,D07C8.C:501
+gNearSideByDir,ds:1991,0x25471,4,4,char,[4],fe0c9958,D07C8.C:506
+gRightSideByDir,ds:1995,0x25475,4,4,signed char,[4],b1513fd4,D07C8.C:507
+gLeftSideByDir,ds:1999,0x25479,4,4,signed char,[4],c4e4209f,D07C8.C:508
+gViewCellOffsets,ds:199D,0x2547D,72,72,signed char,[72],4b76c15a,D07C8.C:509
+gViewSlotCenterX,ds:19E5,0x254C5,36,36,int,[18],d36a2999,D07C8.C:515
+gViewSlotRow,ds:1A09,0x254E9,18,18,signed char,[18],1992e21a,D07C8.C:518
+gViewToCellPos,ds:1A1B,0x254FB,16,16,signed char,[16],013a5487,D07C8.C:521
+gViewRelativePos,ds:1A2B,0x2550B,16,16,signed char,[16],9f2b747e,D07C8.C:522
+gMonsterTypes,ds:1A3B,0x2551B,594,,struct MonsterType,[22],8ab8cec3,D07C8.C:525
+gSlotItemMask,ds:1C8D,0x2576D,70,70,int,[35],28e86d77,D07C8.C:549
+gHitFlashRemap,ds:1CD3,0x257B3,16,16,char,[16],1e7f0794,D07C8.C:553
+gHitFlashRemapCga,ds:1CE3,0x257C3,4,4,char,[4],21faf90e,D07C8.C:556
+gSelectFrameColours,ds:1CE7,0x257C7,32,32,signed char,[32],e771a42e,D07C8.C:557
+gItemThrownShape,ds:1D07,0x257E7,90,90,signed char,[90],dd8a6324,D07C8.C:561
+gViewPosX,ds:1D61,0x25841,2,2,int,[1],04814629,D07C8.C:567
+gViewPosY,ds:1D63,0x25843,274,274,int,[137],1bbda818,D07C8.C:568
+gDoorButtonXBias,ds:1E75,0x25955,2,,int,,41d912ff,D07C8.C:577
+g1E77,ds:1E77,0x25957,4575,82,unsigned char,[82],8752cef1,D07C8.C:578
+gOverlayCacheUp,ds:3056,0x26B36,1,,unsigned char,,d202ef8d,E07C8.C:205
+gBuiltinPalette,ds:3057,0x26B37,26,16,unsigned char,[16],65128a41,E07C8.C:206
+g3071,ds:3071,0x26B51,3,3,unsigned char,[3],ff41d912,E07C8.C:211
+gOverlayFiles,ds:3074,0x26B54,22,20,char far,[5],02a8efa1,E07C8.C:212
+g308A,ds:308A,0x26B6A,8,8,char,[8],c9164035,E07C8.C:216
+gStartupDone,ds:3092,0x26B72,24,,unsigned char,,68d27f54,E07C8.C:217
+gReinstallText,ds:30AA,0x26B8A,258,,char,[],1e597839,E07C8.C:219
+gCursorChar,ds:31AC,0x26C8C,1,,char,,e96ccf45,E082C.C:104
+g31AD,ds:31AD,0x26C8D,69,2,unsigned char,[2],079666a9,E082C.C:105
+gFrontLeftPosByDir,ds:31F2,0x26CD2,4,4,char,[4],e5a587c4,E08E6.C:105
+gPosSearchOrder,ds:31F6,0x26CD6,8,8,char,[8],4aabbb93,E08E6.C:106
+gDirSearchRight,ds:31FE,0x26CDE,16,16,int,[8],9fd47195,E08E6.C:107
+gDirSearchLeft,ds:320E,0x26CEE,16,16,int,[8],ab08182c,E08E6.C:108
+gDirSearchLeftFirst,ds:321E,0x26CFE,2,,int,,41d912ff,E08E6.C:109
+gBossSpellModes,ds:3220,0x26D00,3,3,signed char,[3],91f83c7e,E08E6.C:110
+gBossSpellSounds,ds:3223,0x26D03,3,3,signed char,[3],5358895b,E08E6.C:111
+gSpellSequenceModes,ds:3226,0x26D06,9,9,signed char,[9],db90593b,E08E6.C:112
+gSpellSequenceSounds,ds:322F,0x26D0F,5,5,signed char,[5],8c4be8bc,E08E6.C:113
+gTurnForMode5To6,ds:3234,0x26D14,3,3,signed char,[3],6ed1c28c,E08E6.C:114
+gTurnForMode1To3,ds:3237,0x26D17,4,4,signed char,[4],57ccf91e,E08E6.C:115
+gMonsterFrontPos,ds:323B,0x26D1B,16,16,signed char,[16],7a46669e,E08E6.C:116
+gAttackSideByDir,ds:324B,0x26D2B,16,16,signed char,[16],c6b1bc8b,E08E6.C:119
+gAttackTargetOrder,ds:325B,0x26D3B,48,48,signed char,[48],d6a1b71b,E08E6.C:122
+gRightSidePosByDir,ds:328B,0x26D6B,16,16,signed char,[16],cee7e82c,E08E6.C:126
+gTargetPosOrder,ds:329B,0x26D7B,32,32,char,[32],db22ac0a,E08E6.C:129
+gNearPosPair,ds:32BB,0x26D9B,8,8,char,[8],edff9b25,E08E6.C:132
+gProjectileHitOrder,ds:32C3,0x26DA3,183,64,char,[64],ccc9604b,E08E6.C:133
+g337A,ds:337A,0x26E5A,35,35,char,[35],49199dce,E0A72.C:43
+g339D,ds:339D,0x26E7D,30,30,char,[30],8f7f10bd,E0A72.C:47
+g33BB,ds:33BB,0x26E9B,50,50,char,[50],c7874336,E0A72.C:51
+g33ED,ds:33ED,0x26ECD,25,25,char,[25],9143126b,E0A72.C:55
+gSaveTables,ds:3406,0x26EE6,24,24,char far,[6],331f1469,E0A72.C:58
+gSaveMaxLevel,ds:341E,0x26EFE,6,6,signed char,[6],b060f267,E0A72.C:59
+gSaveLevelStep,ds:3424,0x26F04,6,6,signed char,[6],fd6e8b44,E0A72.C:60
+gSaveRowLength,ds:342A,0x26F0A,6,6,signed char,[6],5bd9482a,E0A72.C:61
+gStrPctHitSteps,ds:3430,0x26F10,5,5,signed char,[5],73ccdc98,E0A72.C:62
+gStrPctHitBonus,ds:3435,0x26F15,4,4,signed char,[4],46446fb9,E0A72.C:63
+gStrHitBonus,ds:3439,0x26F19,26,26,signed char,[26],fb54419b,E0A72.C:64
+gStrPctDamageSteps,ds:3453,0x26F33,5,5,signed char,[5],73ccdc98,E0A72.C:67
+gStrPctDamageBonus,ds:3458,0x26F38,4,4,signed char,[4],25b1ff20,E0A72.C:68
+gStrDamageBonus,ds:345C,0x26F3C,24,24,signed char,[24],6c43a5cd,E0A72.C:69
+gDexMissileBonus,ds:3474,0x26F54,42,42,int,[21],ec131c44,E0A72.C:72
+gDexArmourAdjust,ds:349E,0x26F7E,50,50,int,[25],f2547479,E0A72.C:75
+g34D0,ds:34D0,0x26FB0,48,48,long,[12],c5e2cebb,E0A72.C:78
+g3500,ds:3500,0x26FE0,48,48,long,[12],75e6c1a3,E0A72.C:81
+g3530,ds:3530,0x27010,44,44,long,[11],6368f0cb,E0A72.C:84
+g355C,ds:355C,0x2703C,48,48,long,[12],1393eade,E0A72.C:87
+g358C,ds:358C,0x2706C,48,48,long,[12],d208b298,E0A72.C:90
+gExpTables,ds:35BC,0x2709C,24,24,long far,[6],c0bde48c,E0A72.C:93
+gClassSlotBaseClass,ds:35D4,0x270B4,60,60,char,[60],463e0f4a,E0A72.C:94
+gHitGainPerStep,ds:3610,0x270F0,4,4,signed char,[4],e4937c77,E0A72.C:99
+gHitLevelsPerStep,ds:3614,0x270F4,4,4,signed char,[4],b067c467,E0A72.C:100
+gTurnUndeadTable,ds:3618,0x270F8,152,140,signed char,[140],5e6b558d,E0A72.C:101
+gHandSplitY,ds:36B0,0x27190,32,12,int,[6],e5058806,E0ACD.C:168
+gSlotNeighbours,ds:36D0,0x271B0,108,108,signed char,[108],234eafb1,E0ACD.C:566
+gFrontPosByDir,ds:373C,0x2721C,8,8,signed char,[8],6cae64aa,E0ACD.C:577
+gMemberSide,ds:3744,0x27224,6,6,signed char,[6],fa67d2b2,E0ACD.C:578
+gViewPosAhead,ds:374A,0x2722A,106,8,int,[4],c1a94274,E0ACD.C:579
+gRingNames,ds:37B4,0x27294,45,45,char,[45],2e8408c4,E0BD2.C:103
+gPotionNames,ds:37E1,0x272C1,86,86,char,[86],9c1668c5,E0BD2.C:108
+gWandNames,ds:3837,0x27317,62,62,char,[62],f5cf1edb,E0BD2.C:115
+gInvSlotKind,ds:3875,0x27355,27,27,signed char,[27],07cc8edd,E0BD2.C:120
+gInvSlotBoxSize,ds:3890,0x27370,3,3,signed char,[3],a77ee001,E0BD2.C:123
+gPotionFeelings,ds:3893,0x27373,103,103,char,[103],2c011ea6,E0BD2.C:124
+gWandSpells,ds:38FA,0x273DA,360,7,signed char,[7],74af733b,E0BD2.C:131
+gNodeTemplate,ds:3A62,0x27542,60,,struct Node,,9fccefdb,E0CF7.C:81
+g3A9E,ds:3A9E,0x2757E,60,,struct Node,,e791ab22,E0CF7.C:91
+g3ADA,ds:3ADA,0x275BA,60,,struct Node,,83f13e39,E0CF7.C:101
+g3B16,ds:3B16,0x275F6,60,,struct Node,,5ece916f,E0CF7.C:111
+g3B52,ds:3B52,0x27632,60,,struct Node,,4cfa4b28,E0CF7.C:121
+g3B8E,ds:3B8E,0x2766E,60,,struct Node,,b6dd5a60,E0CF7.C:131
+g3BCA,ds:3BCA,0x276AA,60,,struct Node,,cf1595c6,E0CF7.C:141
+g3C06,ds:3C06,0x276E6,60,,struct Node,,0607d636,E0CF7.C:151
+g3C42,ds:3C42,0x27722,60,,struct Node,,1973e5c8,E0CF7.C:161
+g3C7E,ds:3C7E,0x2775E,60,,struct Node,,d061a638,E0CF7.C:171
+g3CBA,ds:3CBA,0x2779A,60,,struct Node,,ccd2b802,E0CF7.C:181
+g3CF6,ds:3CF6,0x277D6,60,,struct Node,,854a75d1,E0CF7.C:191
+g3D32,ds:3D32,0x27812,60,,struct Node,,17e548af,E0CF7.C:201
+g3D6E,ds:3D6E,0x2784E,60,,struct Node,,490a53ac,E0CF7.C:211
+g3DAA,ds:3DAA,0x2788A,60,,struct Node,,28d55012,E0CF7.C:221
+g3DE6,ds:3DE6,0x278C6,60,,struct Node,,6efbbd58,E0CF7.C:231
+g3E22,ds:3E22,0x27902,60,,struct Node,,0a1dd3e6,E0CF7.C:241
+g3E5E,ds:3E5E,0x2793E,60,,struct Node,,4c333eac,E0CF7.C:251
+g3E9A,ds:3E9A,0x2797A,60,,struct Node,,ab0594c5,E0CF7.C:261
+g3ED6,ds:3ED6,0x279B6,60,,struct Node,,f44f2670,E0CF7.C:271
+g3F12,ds:3F12,0x279F2,60,,struct Node,,640ee1d4,E0CF7.C:281
+g3F4E,ds:3F4E,0x27A2E,60,,struct Node,,3b445361,E0CF7.C:291
+g3F8A,ds:3F8A,0x27A6A,60,,struct Node,,8d1e34fa,E0CF7.C:301
+g3FC6,ds:3FC6,0x27AA6,60,,struct Node,,742f0582,E0CF7.C:311
+g4002,ds:4002,0x27AE2,60,,struct Node,,6d36c7aa,E0CF7.C:321
+g403E,ds:403E,0x27B1E,60,,struct Node,,392bc747,E0CF7.C:331
+g407A,ds:407A,0x27B5A,60,,struct Node,,f1bf45d6,E0CF7.C:341
+g40B6,ds:40B6,0x27B96,60,,struct Node,,a5a2453b,E0CF7.C:351
+g40F2,ds:40F2,0x27BD2,60,,struct Node,,25bf918d,E0CF7.C:361
+g412E,ds:412E,0x27C0E,60,,struct Node,,71a29160,E0CF7.C:371
+g416A,ds:416A,0x27C4A,60,,struct Node,,902aa5a6,E0CF7.C:381
+g41A6,ds:41A6,0x27C86,60,,struct Node,,c437a54b,E0CF7.C:391
+g41E2,ds:41E2,0x27CC2,60,,struct Node,,3fa50f85,E0CF7.C:401
+g421E,ds:421E,0x27CFE,60,,struct Node,,6bb80f68,E0CF7.C:411
+g425A,ds:425A,0x27D3A,60,,struct Node,,2472aaca,E0CF7.C:421
+g4296,ds:4296,0x27D76,60,,struct Node,,706faa27,E0CF7.C:431
+g42D2,ds:42D2,0x27DB2,60,,struct Node,,abb29a71,E0CF7.C:441
+g430E,ds:430E,0x27DEE,60,,struct Node,,ffaf9a9c,E0CF7.C:451
+g434A,ds:434A,0x27E2A,60,,struct Node,,213bbe43,E0CF7.C:461
+g4386,ds:4386,0x27E66,60,,struct Node,,f79cf306,E0CF7.C:471
+g43C2,ds:43C2,0x27EA2,60,,struct Node,,c23134a5,E0CF7.C:481
+g43FE,ds:43FE,0x27EDE,60,,struct Node,,82752b78,E0CF7.C:491
+g443A,ds:443A,0x27F1A,60,,struct Node,,2e2d253a,E0CF7.C:501
+g4476,ds:4476,0x27F56,60,,struct Node,,59e68e1a,E0CF7.C:511
+g44B2,ds:44B2,0x27F92,60,,struct Node,,00f23ce4,E0CF7.C:521
+g44EE,ds:44EE,0x27FCE,60,,struct Node,,9b770d50,E0CF7.C:531
+g452A,ds:452A,0x2800A,60,,struct Node,,7ca168f5,E0CF7.C:541
+g4566,ds:4566,0x28046,60,,struct Node,,a4fc16eb,E0CF7.C:551
+g45A2,ds:45A2,0x28082,60,,struct Node,,16034bd8,E0CF7.C:561
+g45DE,ds:45DE,0x280BE,60,,struct Node,,edb1d1d8,E0CF7.C:571
+g461A,ds:461A,0x280FA,60,,struct Node,,858ba8f6,E0CF7.C:581
+g4656,ds:4656,0x28136,60,,struct Node,,6811f8b2,E0CF7.C:591
+g4692,ds:4692,0x28172,60,,struct Node,,1d5bdc88,E0CF7.C:601
+g46CE,ds:46CE,0x281AE,60,,struct Node,,b6d2c317,E0CF7.C:611
+g470A,ds:470A,0x281EA,60,,struct Node,,47bfae35,E0CF7.C:621
+g4746,ds:4746,0x28226,60,,struct Node,,bb16035c,E0CF7.C:631
+g4782,ds:4782,0x28262,60,,struct Node,,50a6f274,E0CF7.C:641
+g47BE,ds:47BE,0x2829E,60,,struct Node,,2367b56f,E0CF7.C:651
+g47FA,ds:47FA,0x282DA,60,,struct Node,,d6151597,E0CF7.C:661
+g4836,ds:4836,0x28316,60,,struct Node,,a2db8218,E0CF7.C:671
+g4872,ds:4872,0x28352,60,,struct Node,,03fb5aff,E0CF7.C:681
+g48AE,ds:48AE,0x2838E,60,,struct Node,,44bf3f68,E0CF7.C:691
+g48EA,ds:48EA,0x283CA,60,,struct Node,,a47119b2,E0CF7.C:701
+g4926,ds:4926,0x28406,60,,struct Node,,a3f09470,E0CF7.C:711
+g4962,ds:4962,0x28442,60,,struct Node,,bce57d66,E0CF7.C:721
+g499E,ds:499E,0x2847E,60,,struct Node,,2e177029,E0CF7.C:731
+g49DA,ds:49DA,0x284BA,60,,struct Node,,29c2ecb6,E0CF7.C:741
+g4A16,ds:4A16,0x284F6,60,,struct Node,,136d7756,E0CF7.C:751
+g4A52,ds:4A52,0x28532,60,,struct Node,,be57e542,E0CF7.C:761
+g4A8E,ds:4A8E,0x2856E,60,,struct Node,,9fc6bdd7,E0CF7.C:771
+g4ACA,ds:4ACA,0x285AA,60,,struct Node,,3f53c72b,E0CF7.C:781
+g4B06,ds:4B06,0x285E6,60,,struct Node,,100308dd,E0CF7.C:791
+g4B42,ds:4B42,0x28622,60,,struct Node,,90d9e8b9,E0CF7.C:801
+g4B7E,ds:4B7E,0x2865E,60,,struct Node,,dad59f66,E0CF7.C:811
+g4BBA,ds:4BBA,0x2869A,60,,struct Node,,859f2dd3,E0CF7.C:821
+g4BF6,ds:4BF6,0x286D6,60,,struct Node,,15deea77,E0CF7.C:831
+g4C32,ds:4C32,0x28712,60,,struct Node,,4a9458c2,E0CF7.C:841
+g4C6E,ds:4C6E,0x2874E,60,,struct Node,,e4282de3,E0CF7.C:851
+g4CAA,ds:4CAA,0x2878A,60,,struct Node,,9d787a31,E0CF7.C:861
+g4CE6,ds:4CE6,0x287C6,60,,struct Node,,b28105e2,E0CF7.C:871
+g4D22,ds:4D22,0x28802,60,,struct Node,,ec6e1ee1,E0CF7.C:881
+g4D5E,ds:4D5E,0x2883E,60,,struct Node,,0c8f53d0,E0CF7.C:891
+g4D9A,ds:4D9A,0x2887A,60,,struct Node,,4aa1be9a,E0CF7.C:901
+g4DD6,ds:4DD6,0x288B6,60,,struct Node,,ab9cfc90,E0CF7.C:911
+g4E12,ds:4E12,0x288F2,60,,struct Node,,f4d64e25,E0CF7.C:921
+g4E4E,ds:4E4E,0x2892E,60,,struct Node,,e2b62ed3,E0CF7.C:931
+g4E8A,ds:4E8A,0x2896A,60,,struct Node,,246300cb,E0CF7.C:941
+g4EC6,ds:4EC6,0x289A6,60,,struct Node,,4a10f122,E0CF7.C:951
+g4F02,ds:4F02,0x289E2,60,,struct Node,,155a4397,E0CF7.C:961
+g4F3E,ds:4F3E,0x28A1E,60,,struct Node,,df4cc27c,E0CF7.C:971
+g4F7A,ds:4F7A,0x28A5A,60,,struct Node,,33957edd,E0CF7.C:981
+g4FB6,ds:4FB6,0x28A96,60,,struct Node,,295f1fd4,E0CF7.C:991
+g4FF2,ds:4FF2,0x28AD2,60,,struct Node,,7615ad61,E0CF7.C:1001
+g502E,ds:502E,0x28B0E,60,,struct Node,,1afb9e78,E0CF7.C:1011
+gTable1b,ds:506A,0x28B4A,152,152,struct Node far,[38],e8c8459e,E0CF7.C:1021
+gTable1a,ds:5102,0x28BE2,208,208,struct Node far,[52],3dbfe7f1,E0CF7.C:1027
+gTable2b,ds:51D2,0x28CB2,188,188,struct Node far,[47],4e03e5e5,E0CF7.C:1034
+gTable3a,ds:528E,0x28D6E,76,76,struct Node far,[19],690be141,E0CF7.C:1040
+gTable2a,ds:52DA,0x28DBA,236,236,struct Node far,[59],24794c38,E0CF7.C:1044
+gTable3b,ds:53C6,0x28EA6,128,128,struct Node far,[32],1cd6873d,E0CF7.C:1051
+gTable4,ds:5446,0x28F26,28,28,struct Node far,[7],99c24ca4,E0CF7.C:1056
+gTable5,ds:5462,0x28F42,28,28,struct Node far,[7],598773f9,E0CF7.C:1057
+gOppositeSide,ds:547E,0x28F5E,4,4,signed char,[4],fe0c9958,E0D1C.C:110
+gSelectFrameRects,ds:5482,0x28F62,112,,struct Row8,[14],e6eb5de6,E0D1C.C:111
+gSelectFrameIndex,ds:54F2,0x28FD2,2,,int,,ffff0000,E0D1C.C:117
+gSelectFrameStep,ds:54F4,0x28FD4,2,,int,,41d912ff,E0D1C.C:118
+gConSaveBonus,ds:54F6,0x28FD6,20,20,signed char,[20],383a8886,E0D1C.C:119
+gCgaItemRemap,ds:550A,0x28FEA,44,4,unsigned char,[4],4b43d07a,E0D1C.C:125
+gLauncherAmmoType,ds:5536,0x29016,8,8,signed char,[8],a50f7614,E0DE8.C:97
+gArmourSlots,ds:553E,0x2901E,168,5,signed char,[5],677429d0,E0DE8.C:98
+gModeRampIndex,ds:55E6,0x290C6,9,9,signed char,[9],ed464eee,E0EF3.C:296
+gDepthFirstDrawSlot,ds:55EF,0x290CF,38,38,signed char,[38],1d3d30a3,E0EF3.C:297
+gAnimTable,ds:5615,0x290F5,12,12,void far,[3],44d13b05,E0EF3.C:303
+gFlashPassMask,ds:5621,0x29101,8,8,unsigned char,[8],d9a203f8,E0EF3.C:304
+gFlashFrameMask,ds:5629,0x29109,4,4,unsigned char,[4],46deca3c,E0EF3.C:305
+gFlashFrameShift,ds:562D,0x2910D,4,4,signed char,[4],31104a9e,E0EF3.C:306
+gFlashDelta,ds:5631,0x29111,8,,struct FlashDelta,[4],f12d4b8d,E0EF3.C:307
+gFlashBaseX,ds:5639,0x29119,12,12,int,[6],6590b74c,E0EF3.C:308
+gFlashBaseY,ds:5645,0x29125,6,6,signed char,[6],4d97793e,E0EF3.C:309
+gFlashPass2,ds:564B,0x2912B,44,44,unsigned long,[11],2fcef060,E0EF3.C:310
+gFlashFrame2,ds:5677,0x29157,64,64,unsigned long,[16],32d0cef4,E0EF3.C:315
+gFlashShift2,ds:56B7,0x29197,16,16,unsigned char,[16],500c4f19,E0EF3.C:321
+gFlashX2,ds:56C7,0x291A7,16,16,unsigned char,[16],8c1560d7,E0EF3.C:325
+gFlashY2,ds:56D7,0x291B7,16,16,unsigned char,[16],6919754a,E0EF3.C:329
+gEffectModes,ds:56E7,0x291C7,48,,struct EffectMode,[12],5f6de7ee,E0EF3.C:333
+gInFrontRank,ds:5717,0x291F7,4,4,signed char,[4],983ad24e,E0EF3.C:338
+gBurningHandsShapes,ds:571B,0x291FB,6,6,signed char,[6],a6b80f7c,E0EF3.C:339
+gBurningHandsX,ds:5721,0x29201,12,12,int,[6],a67bac52,E0EF3.C:340
+gBurningHandsY,ds:572D,0x2920D,6,6,signed char,[6],c6139385,E0EF3.C:341
+gNeighbourCellDeltas,ds:5733,0x29213,4,4,signed char,[4],fb6f0608,E0EF3.C:342
+gConeOfColdColours,ds:5737,0x29217,44,44,int,[22],b708de2d,E0EF3.C:343
+gConeOfColdCells,ds:5763,0x29243,16,16,char far,[4],9b8fc124,E0EF3.C:347
+gSpellCells,ds:5773,0x29253,20,,struct CellRect,[5],a5fe8dfa,E0EF3.C:353
+gSpellLabels,ds:5787,0x29267,20,20,char far,[5],ef04d2d4,E0EF3.C:357
+gBurstFloorY,ds:579B,0x2927B,8,8,int,[4],4def1a55,E0EF3.C:361
+gStrCastOnWhich,ds:57A3,0x29283,32,32,char,[32],f2add053,E0EF3.C:362
+gStrTargetOk,ds:57C3,0x292A3,5,5,char,[5],acdb8e75,E0EF3.C:363
+gStrSpellAborted,ds:57C8,0x292A8,17,17,char,[17],c7bbaf4a,E0EF3.C:364
+gStrSpellExpires,ds:57D9,0x292B9,24,24,char,[24],94a368ae,E0EF3.C:365
+gStrMissedMonster,ds:57F1,0x292D1,24,24,char,[24],e28df470,E0EF3.C:366
+gStrMustBeInFront,ds:5809,0x292E9,39,39,char,[39],19359f54,E0EF3.C:367
+gStrHighBaseArmor,ds:5830,0x29310,41,41,char,[41],0bc5ac0f,E0EF3.C:368
+gStrAllDispelled,ds:5859,0x29339,33,33,char,[33],a5c093e5,E0EF3.C:369
+gStrAlreadyBlessed,ds:587A,0x2935A,31,31,char,[31],52f49dd4,E0EF3.C:370
+gStrAidFails,ds:5899,0x29379,22,22,char,[22],bea7ca28,E0EF3.C:371
+gStrSlowPoisonNoEffect,ds:58AF,0x2938F,12,12,char,[12],3b5abd47,E0EF3.C:372
+gStrNeutralizeNoEffect,ds:58BB,0x2939B,11,11,char,[11],fbeff4da,E0EF3.C:373
+gStrRaiseDeadNoEffect,ds:58C6,0x293A6,11,11,char,[11],fbeff4da,E0EF3.C:374
+gStrDisintegrated,ds:58D1,0x293B1,28,28,char,[28],31428329,E0EF3.C:375
+gStrDeathSpell,ds:58ED,0x293CD,62,62,char,[62],9428387f,E0EF3.C:376
+gStrAbortSpell,ds:592B,0x2940B,12,12,char,[12],487c0593,E0EF3.C:384
+gStrAbortSpellLit,ds:5937,0x29417,12,12,char,[12],487c0593,E0EF3.C:385
+gStrNeedFreeHand,ds:5943,0x29423,43,43,char,[43],8c5bb53d,E0EF3.C:386
+gStrTwoSpellsActive,ds:596E,0x2944E,47,47,char,[47],cbb9a1a4,E0EF3.C:387
+gStrCastsSpell,ds:599D,0x2947D,14,14,char,[14],bcae2eec,E0EF3.C:388
+gStrCastOk,ds:59AB,0x2948B,5,5,char,[5],39bff4d0,E0EF3.C:389
+gForceDoorRoll,ds:59B0,0x29490,40,40,int,[20],6bedee47,E122E.C:142
+gDoorFirstWallType,ds:59D8,0x294B8,32,32,char,[32],057a8387,E122E.C:146
+gDoorButtonIndex,ds:59F8,0x294D8,72,32,char,[32],44078e0c,E122E.C:151
+gLaunchPositions,ds:5A40,0x29520,360,8,char,[8],d6047633,E122E.C:534
+gEffects,ds:5BA8,0x29688,256,,struct Effect,[16],90cecf3f,E1414.C:85
+gEffectCount,ds:5CA8,0x29788,2,,int,,0b1b00ae,E1414.C:103
+gBlinkPhase,ds:5CAA,0x2978A,1,,signed char,,d202ef8d,E1414.C:104
+gNextPosByDir,ds:5CAB,0x2978B,111,16,unsigned char,[16],b3a2b913,E1414.C:105
+gHoverSelectsOption,ds:5D1A,0x297FA,2,,int,,58c223be,E14EF.C:91
+gHpBarColours,ds:5D1C,0x297FC,3,3,signed char,[3],8eab1b3c,E1547.C:98
+gMemberFrameX,ds:5D1F,0x297FF,2,2,unsigned char,[2],e26bc903,E1547.C:99
+gMemberFrameY,ds:5D21,0x29801,3,3,signed char,[3],d8be144f,E1547.C:100
+gHpLineX,ds:5D24,0x29804,2,2,signed char,[2],bf8eda0c,E1547.C:101
+gHpLineY,ds:5D26,0x29806,3,3,unsigned char,[3],83358dac,E1547.C:102
+gFoodBarColours,ds:5D29,0x29809,3,3,signed char,[3],8eab1b3c,E1547.C:103
+gPortraitX,ds:5D2C,0x2980C,2,2,signed char,[2],e26bc903,E1547.C:104
+gPortraitY,ds:5D2E,0x2980E,3,3,signed char,[3],62c63c49,E1547.C:105
+gHandSlotX,ds:5D31,0x29811,2,2,signed char,[2],4c81cd69,E1547.C:106
+gHandSlotY,ds:5D33,0x29813,6,6,unsigned char,[6],6f182d56,E1547.C:107
+gInfoBoxLeft,ds:5D39,0x29819,6,6,unsigned,[3],2b6a97a9,E1547.C:108
+gInfoBoxTop,ds:5D3F,0x2981F,3,3,unsigned char,[3],8bbe3308,E1547.C:109
+gInfoBoxRight,ds:5D42,0x29822,6,6,unsigned,[3],a0106b9c,E1547.C:110
+gInfoBoxBottom,ds:5D48,0x29828,3,3,unsigned char,[3],9a84cccb,E1547.C:111
+gMemberBlockCol,ds:5D4B,0x2982B,2,2,signed char,[2],b817caa0,E1547.C:112
+gMemberScreenCol,ds:5D4D,0x2982D,2,2,signed char,[2],7f34b6a1,E1547.C:113
+gMemberBlockY,ds:5D4F,0x2982F,145,3,signed char,[3],12227bf2,E1547.C:114
+gLastNode,ds:5DE0,0x298C0,4,,struct Node far,,2144df1c,E16A5.C:87
+gPressedNode,ds:5DE4,0x298C4,4,,struct Node far,,2144df1c,E16A5.C:88
+gListActive,ds:5DE8,0x298C8,2,,int,,58c223be,E16A5.C:89
+gLeftButtonMasks,ds:5DEA,0x298CA,8,8,int,[4],5cabe6ae,E16A5.C:90
+gRightButtonMasks,ds:5DF2,0x298D2,30,30,int,[15],77fb9a0d,E16A5.C:91
+gHitX,ds:5E10,0x298F0,2,,int,,41d912ff,E16A5.C:94
+gHitY,ds:5E12,0x298F2,2,,int,,41d912ff,E16A5.C:95
+g5E14,ds:5E14,0x298F4,8,8,unsigned char,[8],ffffffff,E16A5.C:96
+gLeftButtonMode,ds:5E1C,0x298FC,2,,int,,41d912ff,E16A5.C:97
+gRightButtonMode,ds:5E1E,0x298FE,2,,int,,41d912ff,E16A5.C:98
+gNodeListChanged,ds:5E20,0x29900,2,,char,,41d912ff,E16A5.C:99
+gCurSound,ds:5E22,0x29902,2,,int,,41d912ff,E177D.C:139
+gCurAttenuation,ds:5E24,0x29904,2,,int,,41d912ff,E177D.C:140
+gPrevSound,ds:5E26,0x29906,2,,int,,41d912ff,E177D.C:141
+gSoundLevel,ds:5E28,0x29908,2,,int,,ffff0000,E177D.C:142
+gSoundReg1,ds:5E2A,0x2990A,26,,int,,37da6f49,E177D.C:143
+gNamePosX,ds:5E44,0x29924,8,8,int,[4],0dd1967f,EOV0.C:189
+gNamePosY,ds:5E4C,0x2992C,8,8,int,[4],5d09673b,EOV0.C:190
+gChargenBoxX,ds:5E54,0x29934,8,8,int,[4],ffb5ec7e,EOV0.C:191
+gChargenBoxY,ds:5E5C,0x2993C,8,8,int,[4],5718fe33,EOV0.C:192
+gPanelIconCells,ds:5E64,0x29944,72,68,void far,[0x11],0fc2bb52,EOV0.C:193
+gMemberPortraits,ds:5EAC,0x2998C,4,4,char,[4],ffffffff,EOV0.C:550
+gBoxAnimMember,ds:5EB0,0x29990,1,,signed char,,3b614ab8,EOV0.C:551
+gRaceAbilityBonus,ds:5EB1,0x29991,72,72,int,[6][6],ff2b230a,EOV0.C:552
+gClassStartLevels,ds:5EF9,0x299D9,3,3,unsigned char,[3],fd07674b,EOV0.C:556
+gClassStartLevelsNumClasses,ds:5EFC,0x299DC,57,57,unsigned char,[57],bb4386a9,EOV0.C:557
+gRaceMinAbilities,ds:5F35,0x29A15,72,72,int,[6][6],19c52b5b,EOV0.C:564
+gRaceMaxAbilities,ds:5F7D,0x29A5D,72,72,int,[6][6],9729e16f,EOV0.C:568
+gClassMinAbilities,ds:5FC5,0x29AA5,180,180,int,[15][6],761ac24d,EOV0.C:572
+gMemberBoxX,ds:6079,0x29B59,4,4,unsigned char,[4],3c48e596,EOV0.C:578
+gMemberBoxY,ds:607D,0x29B5D,4,4,unsigned char,[4],ce269cd2,EOV0.C:579
+gRaceClassMasks,ds:6081,0x29B61,24,24,long,[6],163b9a4e,EOV0.C:580
+gClassAlignmentMasks,ds:6099,0x29B79,60,60,long,[15],eb0dbd48,EOV0.C:581
+gStartItems,ds:60D5,0x29BB5,44,,struct ItemSlot,[11],37264160,EOV0.C:585
+gClassStartItems,ds:6101,0x29BE1,60,60,char,[60],b4e5201f,EOV0.C:590
+gStrPartyComplete,ds:613D,0x29C1D,79,79,char,[79],7ed0b1db,EOV0.C:597
+gStrBlankName,ds:618C,0x29C6C,11,11,char,[11],ddea03cc,EOV0.C:598
+gStrAcHpLvlLabels,ds:6197,0x29C77,10,10,char,[10],882d6c2d,EOV0.C:599
+gFmtAbilityScores,ds:61A1,0x29C81,18,18,char,[18],17035c9f,EOV0.C:600
+gFmtAcHp,ds:61B3,0x29C93,6,6,char,[6],476c16de,EOV0.C:601
+gFmtOneLevel,ds:61B9,0x29C99,3,3,char,[3],c056f3ba,EOV0.C:602
+gFmtTwoLevels,ds:61BC,0x29C9C,6,6,char,[6],4d57716b,EOV0.C:603
+gFmtThreeLevels,ds:61C2,0x29CA2,9,9,char,[9],bfaee4be,EOV0.C:604
+gStrSelectBoxPrompt,ds:61CB,0x29CAB,60,60,char,[60],de4577d4,EOV0.C:605
+gStrEnteringGame,ds:6207,0x29CE7,32,32,char,[32],398d6305,EOV0.C:606
+gFmtStrengthOnEntry,ds:6227,0x29D07,3,3,char,[3],c5d5772c,EOV0.C:607
+gFmtValueOnEntry,ds:622A,0x29D0A,3,3,char,[3],c056f3ba,EOV0.C:608
+gFmtStrengthChanged,ds:622D,0x29D0D,3,3,char,[3],c5d5772c,EOV0.C:609
+gFmtValueChanged,ds:6230,0x29D10,3,3,char,[3],c056f3ba,EOV0.C:610
+gFmtHpChanged,ds:6233,0x29D13,3,3,char,[3],c056f3ba,EOV0.C:611
+gFmtArmorClassChanged,ds:6236,0x29D16,3,3,char,[3],c056f3ba,EOV0.C:612
+gFmtStrengthOnExit,ds:6239,0x29D19,3,3,char,[3],c5d5772c,EOV0.C:613
+gFmtValueOnExit,ds:623C,0x29D1C,3,3,char,[3],c056f3ba,EOV0.C:614
+gStrSelectRace,ds:623F,0x29D1F,13,13,char,[13],b077dff7,EOV0.C:615
+gStrSelectClass,ds:624C,0x29D2C,14,14,char,[14],e1410ebc,EOV0.C:616
+gStrSelectAlignment,ds:625A,0x29D3A,18,18,char,[18],ecbeebc3,EOV0.C:617
+gStrNamePrompt,ds:626C,0x29D4C,6,6,char,[6],823b6c2e,EOV0.C:618
+gFileNameChargenA,ds:6272,0x29D52,9,9,char,[9],8d2bd7dd,EOV0.C:619
+gFileNameChargen,ds:627B,0x29D5B,8,8,char,[8],2d6b293f,EOV0.C:620
+gFileNameChargenB,ds:6283,0x29D63,9,9,char,[9],a606841e,EOV0.C:621
+gMenus,ds:628C,0x29D6C,35,,struct Menu,[7],480f7091,EOV1.C:227
+gMageSpellLevels,ds:62AF,0x29D8F,26,26,char,[26],8ce61277,EOV1.C:231
+gClericSpellLevels,ds:62C9,0x29DA9,25,25,char,[25],1b0a8d3d,EOV1.C:236
+gMemberBoxes,ds:62E2,0x29DC2,16,,struct Box,[2],08601b00,EOV1.C:241
+gMemberBoxColumn,ds:62F2,0x29DD2,6,6,unsigned char,[6],a5be311c,EOV1.C:242
+gMemberBoxTop,ds:62F8,0x29DD8,6,6,unsigned char,[6],411966fc,EOV1.C:243
+gClericSpellsPerLevel,ds:62FE,0x29DDE,50,50,unsigned char,[50],e798a6b6,EOV1.C:244
+gClericWisdomBonus,ds:6330,0x29E10,40,40,char,[40],fb773aa8,EOV1.C:251
+gPaladinSpellsPerLevel,ds:6358,0x29E38,60,60,unsigned char,[60],3cf2a6e1,EOV1.C:257
+gMageSpellsPerLevel,ds:6394,0x29E74,195,55,unsigned char,[55],e9cb06ef,EOV1.C:264
+gKeyRemapFrom,ds:6457,0x29F37,2,2,char,[2],baa754d6,EOV1.C:1201
+gKeyRemapTo,ds:6459,0x29F39,159,2,char,[2],64af2d68,EOV1.C:1202
+gCellPosL1,ds:64F8,0x29FD8,60,,struct Pos2,[15],44941ee2,EOV2.C:175
+gCellPosS1,ds:6534,0x2A014,120,,struct Pos2,[30],8f88e990,EOV2.C:181
+gCellDX,ds:65AC,0x2A08C,4,4,char,[4],462e3be0,EOV2.C:191
+gCellSize1,ds:65B0,0x2A090,8,,struct Size2,[4],fbe6bc7d,EOV2.C:192
+gCellSize2,ds:65B8,0x2A098,8,,struct Size2,[4],f2c2349e,EOV2.C:193
+gCompassRowHeights,ds:65C0,0x2A0A0,3,3,unsigned char,[3],f89f11c1,EOV2.C:194
+gCompassRowTops,ds:65C3,0x2A0A3,3,3,unsigned char,[3],26e40106,EOV2.C:195
+gDecorateCellRects,ds:65C6,0x2A0A6,24,,struct Cell4,[6],0aa5836e,EOV2.C:196
+gOptionNames,ds:65DE,0x2A0BE,12,12,char far,[3],123e73e7,EOV2.C:396
+gBoxCycleColours16,ds:65EA,0x2A0CA,6,6,char,[6],3521c454,EOV2.C:397
+gWordCells,ds:65F0,0x2A0D0,120,,struct WordCell,[30],438b055b,EOV2.C:398
+g6668,ds:6668,0x2A148,1,,unsigned char,,d202ef8d,EOV2.C:405
+g6669,ds:6669,0x2A149,471,225,char,[225],f478c600,EOV2.C:408
+gDoorRects,ds:6840,0x2A320,96,96,unsigned char,[96],7aba9bab,EOV3.C:178
+gDoorButtonRects,ds:68A0,0x2A380,96,96,unsigned char,[96],de208d0b,EOV3.C:188
+gDoorButtonPos,ds:6900,0x2A3E0,48,48,unsigned char,[48],500dd936,EOV3.C:198
+gMonsterRectsA,ds:6930,0x2A410,144,144,int,[72],4056a521,EOV3.C:204
+gMonsterRectsB,ds:69C0,0x2A4A0,144,144,int,[72],901169e6,EOV3.C:212
+gMonsterRectsC,ds:6A50,0x2A530,60,48,int,[24],bc74a713,EOV3.C:220
+gBlockSizes,ds:6A8C,0x2A56C,246,12,unsigned,[6],7d95b058,EOV3.C:730
+gSpanWallClip,ds:6B82,0x2A662,324,324,signed char,[324],77fa15a4,EOV4.C:23
+gSpanDoorClip,ds:6CC6,0x2A7A6,648,648,signed char,[648],29dd3ca6,EOV4.C:52
+gDoorClipY,ds:6F4E,0x2AA2E,31,31,signed char,[31],c0808a36,EOV4.C:108
+gDoorClipTopRow,ds:6F6D,0x2AA4D,12,12,signed char,[12],ce959f21,EOV4.C:113
+gDoorClipBottomRow,ds:6F79,0x2AA59,13,13,signed char,[13],5d3c6f0b,EOV4.C:114
+gItemClipSlot,ds:6F86,0x2AA66,18,18,signed char,[18],548ccddc,EOV4.C:118
+gItemScaleFrame,ds:6F98,0x2AA78,16,16,signed char,[16],80a1ee38,EOV4.C:122
+gNicheItemY,ds:6FA8,0x2AA88,6,6,int,[3],b9ab1619,EOV4.C:126
+gItemJitter,ds:6FAE,0x2AA8E,16,16,int,[8],04c02b03,EOV4.C:127
+gMonsterShrinkSteps,ds:6FBE,0x2AA9E,3,3,signed char,[3],e5de3c3d,EOV4.C:128
+gMonsterFramesMirrorStep,ds:6FC1,0x2AAA1,32,32,signed char,[32],f57ff96d,EOV4.C:129
+gMonsterFrames,ds:6FE1,0x2AAC1,32,32,signed char,[32],d5581631,EOV4.C:134
+gMonsterDrawOrder,ds:7001,0x2AAE1,20,20,signed char,[20],7e680078,EOV4.C:139
+gMonsterYAdjust,ds:7015,0x2AAF5,3,3,signed char,[3],4fb659ab,EOV4.C:143
+gWallFaces,ds:7018,0x2AAF8,144,144,void far,[36],05dbb352,EOV4.C:144
+gWallOffsets,ds:70A8,0x2AB88,36,36,signed char,[36],89db3cbe,EOV4.C:155
+gWallXBias,ds:70CC,0x2ABAC,36,36,int,[18],fd820310,EOV4.C:160
+gDoorYLevels1to3,ds:70F0,0x2ABD0,4,4,signed char,[4],27e6a64e,EOV4.C:164
+gDoorYLevels4to6,ds:70F4,0x2ABD4,4,4,signed char,[4],01d9eca5,EOV4.C:165
+gDoorYLevels7to9,ds:70F8,0x2ABD8,4,4,signed char,[4],3b20ae9b,EOV4.C:166
+gDoorYLevels10to11,ds:70FC,0x2ABDC,3,3,signed char,[3],7655df55,EOV4.C:167
+gDoorBackYLevels10to11,ds:70FF,0x2ABDF,3,3,signed char,[3],d10b2651,EOV4.C:168
+gDoorYLevel12,ds:7102,0x2ABE2,4,4,signed char,[4],88d73d2c,EOV4.C:169
+gDoorClipLeftX,ds:7106,0x2ABE6,2,2,int,[1],41d912ff,EOV4.C:170
+gDoorClipRightX,ds:7108,0x2ABE8,70,70,int,[35],fc57f9a9,EOV4.C:171
+gDoorStepBase,ds:714E,0x2AC2E,32,32,signed char,[32],057a8387,EOV4.C:176
+gDoorShapeSet,ds:716E,0x2AC4E,32,32,signed char,[32],661c9c34,EOV4.C:181
+gDoorLiftStep,ds:718E,0x2AC6E,4,4,signed char,[4],951e7e44,EOV4.C:186
+gDoorLiftFrom30,ds:7192,0x2AC72,4,4,signed char,[4],46acce76,EOV4.C:187
+gDoorSlideStep,ds:7196,0x2AC76,4,4,signed char,[4],7b698fb0,EOV4.C:188
+gDoorSlideFrom30,ds:719A,0x2AC7A,4,4,signed char,[4],46acce76,EOV4.C:189
+gDoorSplitStep,ds:719E,0x2AC7E,4,4,signed char,[4],2e4525ca,EOV4.C:190
+gDoorSplitFrom30,ds:71A2,0x2AC82,4,4,signed char,[4],46acce76,EOV4.C:191
+gProjectileX,ds:71A6,0x2AC86,1,1,unsigned char,[1],d202ef8d,EOV4.C:192
+gPoolNameBase,ds:71A7,0x2AC87,71,71,unsigned char,[71],9146a04d,EOV4.C:196
+gProjectileY,ds:71EE,0x2ACCE,16,16,signed char,[16],56be4e12,EOV4.C:204
+gProjectileFrame,ds:71FE,0x2ACDE,72,72,signed char,[72],c77e91c1,EOV4.C:208
+gProjectileDrawOrder,ds:7246,0x2AD26,20,20,signed char,[20],7e680078,EOV4.C:216
+gProjectileFixWidth,ds:725A,0x2AD3A,4,4,signed char,[4],e951a406,EOV4.C:220
+gProjectileFixX,ds:725E,0x2AD3E,4,4,signed char,[4],f52c7d13,EOV4.C:221
+gProjectileFlip,ds:7262,0x2AD42,16,16,signed char,[16],cee7e82c,EOV4.C:222
+gTeleporterLeftOffset,ds:7272,0x2AD52,3,3,signed char,[3],dcd1e25f,EOV4.C:226
+gTeleporterTopY,ds:7275,0x2AD55,3,3,signed char,[3],3d4e552f,EOV4.C:227
+gViewDrawOrder,ds:7278,0x2AD58,18,18,signed char,[18],1a78ec6d,EOV4.C:228
+gCompassX,ds:728A,0x2AD6A,6,6,int,[3],dfa852dd,EOV4.C:232
+gCompassY,ds:7290,0x2AD70,6,6,int,[3],12e57de7,EOV4.C:233
+gCompassDir,ds:7296,0x2AD76,2,,int,,ffff0000,EOV4.C:234
+gCharPool,ds:7298,0x2AD78,2187,,struct CharRec,[9],572780f3,EOV5.C:173
+gYesNoMenu,ds:7B23,0x2B603,8,8,char far,[2],d18e80e8,EOV5.C:184
+gOuttakeCellRects,ds:7B2B,0x2B60B,94,76,unsigned char,[76],dd06dafb,EOV5.C:185
+gMenuRowX,ds:7B89,0x2B669,11,,unsigned char,[],f0c745a2,EOV5.C:280
+gMenuRowYOffset,ds:7B94,0x2B674,11,11,char,[11],1021d1e9,EOV5.C:281
+gStrCancel,ds:7B9F,0x2B67F,7,7,char,[7],6874378a,EOV5.C:282
+gTendTalkMenu,ds:7BA6,0x2B686,12,12,char far,[3],8cf0c0a8,EOV5.C:607
+gTendLeaveMenu,ds:7BB2,0x2B692,8,8,char far,[2],d9518040,EOV5.C:608
+gProposalMenu,ds:7BBA,0x2B69A,8,8,char far,[2],729e2cb5,EOV5.C:609
+gHelpHimMenu,ds:7BC2,0x2B6A2,8,8,char far,[2],e25092f6,EOV5.C:610
+gHealMenu,ds:7BCA,0x2B6AA,8,8,char far,[2],ea67952a,EOV5.C:860
+gHealResurrectMenu,ds:7BD2,0x2B6B2,12,12,char far,[3],77e0b900,EOV5.C:861
+gAttackBribeMenu,ds:7BDE,0x2B6BE,8,8,char far,[2],72716766,EOV5.C:862
+gKillHerMenu,ds:7BE6,0x2B6C6,12,12,char far,[3],2d4e2a1a,EOV5.C:863
+gSurrenderMenu,ds:7BF2,0x2B6D2,8,8,char far,[2],c3585f4f,EOV5.C:864
+gFreeHimMenu,ds:7BFA,0x2B6DA,56,12,char far,[3],cf854095,EOV5.C:865
+gPortalAnimScript,ds:7C32,0x2B712,1238,126,char,[126],fede98ca,EOV5.C:1089
+gCurRegion,ds:8108,0x2BBE8,6,,int,,88e441bf,D1B82.C:22
+gAllocCount,ds:810E,0x2BBEE,2,,unsigned,,41d912ff,D1B82.C:24
+gScrollOn,ds:8110,0x2BBF0,5,,char,,a8694bfe,D1B82.C:25
+gDrawPage,ds:8115,0x2BBF5,2,,int,,41d912ff,D1B82.C:27
+gScrollHook,ds:8117,0x2BBF7,2,,int,,41d912ff,D1B82.C:30
+gScrollHookSeg,ds:8119,0x2BBF9,2,,int,,41d912ff,D1B82.C:31
+gTextAttr2,ds:811B,0x2BBFB,2,,int,,ed6c5df3,D1B82.C:32
+gTextAttr1,ds:811D,0x2BBFD,2,,int,,c6410e30,D1B82.C:33
+gTextRegion,ds:811F,0x2BBFF,2,,int,,41d912ff,D1B82.C:34
+gOverlayRequest,ds:8121,0x2BC01,8,,struct OverlayRequest,,0cf692c1,D1B82.C:37
+g8129,ds:8129,0x2BC09,1,1,unsigned char,[1],d202ef8d,D1B82.C:38
+gBufSeg,ds:812A,0x2BC0A,2,,unsigned,,41d912ff,D1B82.C:39
+gBufSize,ds:812C,0x2BC0C,2,,unsigned,,41d912ff,D1B82.C:40
+gPointerBusy,ds:812E,0x2BC0E,2,,unsigned,,41d912ff,D1B82.C:41
+gLastMouseButtons,ds:8130,0x2BC10,2,,unsigned,,41d912ff,D1B82.C:42
+gMiddleButtonBits,ds:8132,0x2BC12,2,,unsigned,,73ef707d,D1B82.C:43
+gUnreadButtonChanges,ds:8134,0x2BC14,2,,int,,41d912ff,D1B82.C:44
+gMouseButtonSeen,ds:8136,0x2BC16,2,,unsigned,,41d912ff,D1B82.C:45
+gCursorX,ds:8138,0x2BC18,2,,int,,41d912ff,D1B82.C:46
+gCursorY,ds:813A,0x2BC1A,2,,int,,41d912ff,D1B82.C:47
+gMouseEventX,ds:813C,0x2BC1C,2,,unsigned,,41d912ff,D1B82.C:48
+gMouseEventY,ds:813E,0x2BC1E,2,,unsigned,,41d912ff,D1B82.C:49
+gClickX,ds:8140,0x2BC20,2,,int,,41d912ff,D1B82.C:50
+gClickY,ds:8142,0x2BC22,2,,int,,41d912ff,D1B82.C:51
+gMouseXDoubled,ds:8144,0x2BC24,2,,unsigned,,41d912ff,D1B82.C:52
+gHideDepth,ds:8146,0x2BC26,2,,int,,41d912ff,D1B82.C:53
+gMouseHandlerInstalled,ds:8148,0x2BC28,2,,int,,41d912ff,D1B82.C:54
+gMouseDisabled,ds:814A,0x2BC2A,2,,int,,41d912ff,D1B82.C:55
+g814C,ds:814C,0x2BC2C,2,2,unsigned char,[2],41d912ff,D1B82.C:56
+gCursorMaxX,ds:814E,0x2BC2E,2,,unsigned,,41d912ff,D1B82.C:57
+g8150,ds:8150,0x2BC30,2,2,unsigned char,[2],41d912ff,D1B82.C:58
+gCursorMaxY,ds:8152,0x2BC32,2,,unsigned,,41d912ff,D1B82.C:59
+gPointerHeight,ds:8154,0x2BC34,2,,int,,41d912ff,D1B82.C:60
+gPointerWidth8,ds:8156,0x2BC36,2,,int,,41d912ff,D1B82.C:61
+gPointerHotX,ds:8158,0x2BC38,2,,unsigned,,41d912ff,D1B82.C:62
+gPointerHotY,ds:815A,0x2BC3A,2,,unsigned,,41d912ff,D1B82.C:63
+gDrawnX,ds:815C,0x2BC3C,2,,unsigned,,41d912ff,D1B82.C:64
+gDrawnY,ds:815E,0x2BC3E,2,,unsigned,,41d912ff,D1B82.C:65
+gPointerState,ds:8160,0x2BC40,2,,unsigned,,41d912ff,D1B82.C:66
+gZoneLeft,ds:8162,0x2BC42,2,,unsigned,,41d912ff,D1B82.C:67
+gZoneTop,ds:8164,0x2BC44,2,,unsigned,,41d912ff,D1B82.C:68
+gZoneRight,ds:8166,0x2BC46,2,,unsigned,,41d912ff,D1B82.C:69
+gZoneBottom,ds:8168,0x2BC48,2,,unsigned,,41d912ff,D1B82.C:70
+gPointerBackOff,ds:816A,0x2BC4A,2,,unsigned,,41d912ff,D1B82.C:71
+gPointerBackSeg,ds:816C,0x2BC4C,2,,unsigned,,41d912ff,D1B82.C:72
+gPointerShapeOff,ds:816E,0x2BC4E,2,,unsigned,,41d912ff,D1B82.C:73
+gPointerShapeSeg,ds:8170,0x2BC50,2,,unsigned,,41d912ff,D1B82.C:74
+gEgaRegShadowOff,ds:8172,0x2BC52,2,,unsigned,,41d912ff,D1B82.C:75
+gEgaRegShadowSeg,ds:8174,0x2BC54,34,,unsigned,,41716c2a,D1B82.C:76
+gErrorText,ds:8196,0x2BC76,80,80,char far,[20],3e10e65e,E1C0E.C:135
+gMsgBuf,ds:81E6,0x2BCC6,4,,void far,,2144df1c,E1C0E.C:157
+gSearchAllDrives,ds:81EA,0x2BCCA,666,,unsigned char,,3f8bee93,E1C0E.C:158
+g8484,ds:8484,0x2BF64,4,4,unsigned char,[4],c61e02f2,E1DDD.C:38
+gTicksSinceEvent,ds:8488,0x2BF68,2,,unsigned,,41d912ff,E1DDD.C:39
+gTicks,ds:848A,0x2BF6A,4,,unsigned long,,2144df1c,E1DDD.C:40
+g848E,ds:848E,0x2BF6E,4,4,unsigned char,[4],2144df1c,E1DDD.C:41
+gGameTicks,ds:8492,0x2BF72,4,,unsigned long,,2144df1c,E1DDD.C:42
+g8496,ds:8496,0x2BF76,4,4,unsigned char,[4],2144df1c,E1DDD.C:43
+gFrameWaitTicks,ds:849A,0x2BF7A,4,,unsigned long,,2144df1c,E1DDD.C:44
+gTimerEnableFlags,ds:849E,0x2BF7E,2,,int,,41d912ff,E1DDD.C:45
+gRestoreMode,ds:84A0,0x2BF80,2,,unsigned,,41d912ff,E1DDD.C:46
+gBiosVideoModes,ds:84A2,0x2BF82,1460,16,unsigned,[8],8b1586dd,E1DDD.C:47

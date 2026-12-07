@@ -112,3 +112,32 @@ handler puts in an event come from the keys held.
 | `gPanels` | `017F` | 128 | the eight option lists, 16 bytes each: x and y from the window's corner, width, rows, the selected row, the normal and selected colours; panel 6 is the title menu's (3 rows, colours 0Fh and 06h). eob-decomp's 15th region place is this table's first record |
 | `gOptionNames` | `65DE` | 12 | the title menu's three entries, far pointers into DGROUP (segment 212Eh before relocation): "LOAD GAME IN PROGRESS", "START A NEW PARTY", "EXIT TO DOS", each ended by CR |
 | `gHoverSelectsOption` | `5D1A` | 2 | 1: the option lists draw the selected row in its colour
+
+### Step 6, the game's start
+
+Character generation's (overlay 0) and the rules it rolls with. The names are far pointers into DGROUP, read as strings.
+
+| Table | `ds` or address | Size | What |
+|---|---|---:|---|
+| `gRaceNames`, `gClassNames`, `gAlignmentNames` | `11AD`, `11DD`, `1240` | 12, 15, 9 pointers | "HUMAN MALE" to "HALFLING FEMALE" (a race's sex is its parity), "FIGHTER" to "THIEF" and the multi-classes, "LAWFUL GOOD" to "CHAOTIC EVIL"
+| `gAbilityAbbrevs[8..13]` | `117D` | 6 pointers | STR, INT, WIS, DEX, CON, CHA
+| `gClassSlotCount`, `gClassCombatGroup`, `gClassBaseBits` | `115F`, `116E`, `1231` | 15 each | per class its classes' count, whether it is a fighter's (strength held to 18 by `BuildAbilityLimits`), its class bits (bit 2: a spell book)
+| `gClassSlotBaseClass` | `35D4` | 15 × 4 | per class the base classes of its three slots
+| `gHitDie` | `174B` | 3 × 15 | per slot and class the hit die (d10 fighter, d4 mage, 0 no slot)
+| `gConHitPointBonus` | `1778` | 24 | per constitution less one, the hit points a die (-3 to +7)
+| `gDexArmourAdjust` | `349E` | 25 words | per dexterity, the armour class's adjustment (+5 to -6)
+| `gArmourSlots` | `553E` | 5 | the inventory slots `ComputeArmourClass` reads
+| `gSelectFrameColours`, `gSelectFrameRects` | `1CE7`, `5482` | 32, 14 × 4 words | the selection frame's colour cycle (0Fh, B0h to BCh, 0Ch, then 0 ending it) and its 14 rectangles (6 to 9 the four boxes)
+| `gNodeTemplate` | `3A62` | 60 | the bare button `InitRowNode` copies: kind 0, flags 1100h, colours 0Ch, 0, 0Fh, 0, 0Fh, 0, 8, 0
+| `gChargenPos`, `gMemberPortraits` | `5E44`, `5EAC` | 4 × 4 words, 4 | the names' and boxes' places; each member's face (-1 none)
+| `gRaceAbilityBonus`, `gRaceMinAbilities`, `gRaceMaxAbilities` | `5EB1`, `5F35`, `5F7D` | 6 × 6 each | per race the abilities' adjustments and limits
+| `gClassStartLevels`, `gClassMinAbilities` | `5EF9`, `5FC5` | 15 × 4, 15 × 6 | per class its slots' starting levels and its class count (5,000 experience is divided by it); the abilities' minimums
+| `gMemberBoxX`, `gMemberBoxY` | `6079`, `607D` | 4 each | the boxes' corners
+| `gRaceClassMasks`, `gClassAlignmentMasks` | `6081`, `6099` | 6, 15 longs | the classes a race may take, the alignments a class may take
+| `gStartItems`, `gClassStartItems` | `60D5`, `6101` | 11 × 2 words, 15 × 4 | the starting items (item, slot) and each class's four entries of them (-1 reads the long before, harmlessly)
+| strings | `613D` to `626C` |  | "Your party is complete...", the blank name, the AC, HP and LVL labels, "Select the box...", "Entering game. Please wait.", the three "SELECT" headings, the name's prompt
+| `gRowNodeDefs` | `206B:0000` | 41 × 8 | the buttons' boxes (x in columns, y, width, height) and keys: PLAY 1Ah (P), OK 19h (O), DELETE 21h (D)
+| `gPanelIconRects`, `gPanelIconDefs` | `2080:0000`, `2084:0000` | 15 × 4, 17 × 9 | CHARGENB's 17 buttons: their cells and where they are drawn
+
+`206B:0000` and the like are far data in EOB.EXE's image: file offset 2800h + 206B0h. `gStatMin` and `gStatMax` (ds:DD04, ds:DC98) are
+six words each, and MODIFY's seventh field (the hit points) reads the word after each, where the dice's limits are kept.

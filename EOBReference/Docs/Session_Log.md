@@ -64,3 +64,11 @@ The dated evidence trail of the reference, one entry per session, newest last.
   panel; the title menu's entries are far pointers into DGROUP.
 * MCGA.OVL read for the port's `EOB-Draw`: the cutters' formats, the clipping, the line's order, two defects (a 4-bit shape cut at an odd
   left edge loses two pixels a row; `CopyRegion` with no rows copies 65,536), the port's `Docs/Bug-Fixes.md`. EOB.EXE has no palette fades.
+
+## 2026-12-07 — the port's step 6 (character generation)
+
+* Overlay 0's tables and the rules' (`Tables.md` §4, step 6), and the buttons' (1658, 16A5): a list's first dispatch after a change walks
+  the list with its head argument and tests the key and click from the last node only (the port's `Docs/Bug-Fixes.md` 3).
+* Read as the original reads: MODIFY's hit points use the words after `gStatMin` and `gStatMax`; a class's -1 starting item reads
+  `gStartItems[-1]`; `EditTextField`'s cursor never blinks.
+

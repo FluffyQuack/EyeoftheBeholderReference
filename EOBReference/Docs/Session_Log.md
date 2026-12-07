@@ -57,3 +57,10 @@ The dated evidence trail of the reference, one entry per session, newest last.
   its code segment.
 * The keyboard driver's held-key bitmap is 16 bytes, and its "flags" at 1AAD:0204 to 0207 are the modifier keys' bytes of it; its Caps
   Lock test reads an unset CH (the port's `Docs/Port-Findings.md`, step 4).
+
+## 2026-12-07 — the port's step 5
+
+* The drawing tables (`Tables.md` §4): `gRegions` is 14 records and `gPanels` follows it at ds:017F, so a region number past 13 reads a
+  panel; the title menu's entries are far pointers into DGROUP.
+* MCGA.OVL read for the port's `EOB-Draw`: the cutters' formats, the clipping, the line's order, two defects (a 4-bit shape cut at an odd
+  left edge loses two pixels a row; `CopyRegion` with no rows copies 65,536), the port's `Docs/Bug-Fixes.md`. EOB.EXE has no palette fades.

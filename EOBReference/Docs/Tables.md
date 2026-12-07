@@ -103,3 +103,12 @@ The view's piece list (`BuildViewBlockMap`'s 25 placements, whitepaper 5.12.4) i
 The keyboard driver keeps its tables in its own code segment: `1AAD:xxxx` is file offset 2800h + 1AAD0h + xxxx. The bytes eob-decomp
 names `kKeyFlag204` to `207` are the held-key bitmap's bytes 5 to 8 (`kKeyDownBits`, 1AAD:01FF, is 16 bytes), so the modifiers the
 handler puts in an event come from the keys held.
+
+### Step 5, 2D drawing
+
+| Table | `ds` or address | Size | What |
+|---|---|---:|---|
+| `gRegions` | `009F` | 224 | 14 regions of 16 bytes: left and width in 8-pixel columns, top and height in lines, the text window's two colours and cursor. 0 the screen (0, 0, 40, 200; colours 0Fh and 0Ch), 5 the maze view (0, 0, 22, 120), 6 the title menu's window (10, 168, 21, 24) |
+| `gPanels` | `017F` | 128 | the eight option lists, 16 bytes each: x and y from the window's corner, width, rows, the selected row, the normal and selected colours; panel 6 is the title menu's (3 rows, colours 0Fh and 06h). eob-decomp's 15th region place is this table's first record |
+| `gOptionNames` | `65DE` | 12 | the title menu's three entries, far pointers into DGROUP (segment 212Eh before relocation): "LOAD GAME IN PROGRESS", "START A NEW PARTY", "EXIT TO DOS", each ended by CR |
+| `gHoverSelectsOption` | `5D1A` | 2 | 1: the option lists draw the selected row in its colour

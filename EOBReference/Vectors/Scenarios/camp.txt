@@ -1,0 +1,19 @@
+ticks:20
+DOWN ticks:5 ENTER ticks:40
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 A ticks:5 ENTER ticks:20 RIGHT ticks:10
+ENTER ticks:15 ENTER ticks:15 DOWN ticks:5 DOWN ticks:5 DOWN ticks:5 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 B ticks:5 ENTER ticks:20 DOWN ticks:10
+ENTER ticks:15 ENTER ticks:15 DOWN ticks:5 DOWN ticks:5 DOWN ticks:5 DOWN ticks:5 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 C ticks:5 ENTER ticks:20 LEFT ticks:10
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 D ticks:5 ENTER ticks:20
+P ticks:200 shot:party
+mouse:304,187 ticks:2 click:304,187 ticks:30 shot:camp
+DOWN ticks:5 DOWN ticks:5 DOWN ticks:5 DOWN ticks:5 ENTER ticks:20 shot:prefs
+DOWN ticks:5 DOWN ticks:5 ENTER ticks:20 shot:bargraphs
+ESC ticks:20 shot:camp_again
+DOWN ticks:5 DOWN ticks:5 DOWN ticks:5 DOWN ticks:5 DOWN ticks:5 ENTER ticks:20 shot:options
+DOWN ticks:5 DOWN ticks:5 ENTER ticks:20 shot:drop
+ticks:40 shot:after_drop
+UP ticks:5 UP ticks:5 ENTER ticks:20 shot:options_again
+ENTER ticks:20 shot:load
+RIGHT ticks:10 shot:load_no ENTER ticks:20 shot:options_back
+ESC ticks:20 shot:camp_back ESC ticks:30 shot:left
+quit

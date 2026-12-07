@@ -104,3 +104,12 @@ The dated evidence trail of the reference, one entry per session, newest last.
   `gLevelTimerSteps` (ds:FB33).
 * The `fight` scenario's drive file (`Vectors/Scenarios/fight.txt`), from `walk_level1`'s moves: the wandering kobold of 18Fh meets the
   party at the first door. Level 1's monsters: kobolds (type 0) and, further on, type 1.
+
+## 2026-12-07 — the port's step 11
+
+* Unit 0EF3 (the spells), overlay 1 (the camp menu) and overlay 6 (the rest) read for the port's `EOB-Magic` and `EOB-Camp`, with
+  08E6's monster helpers and 0D1C's turning undead; their tables (`Tables.md` §4, step 11). The spell-slot screen's bss arrays alias one
+  another (`gSpellCopies` is `gSpellCopyPairs` a word early). `CampLoop`'s ring of sustenance test (ovl6:0653) has the same `< 0` as
+  `DecayMemberState`'s, so resting never eats; the port fixes both (its `Bug-Fixes.md`, 4 and 8).
+* The `spell` and `camp` scenarios' drive files (`Vectors/Scenarios/`), from `title`: the party is made in them (the plan's saved game
+  waits for step 12). A new party starts with 5000 experience: its mage is level 3 and memorises two first-level spells and one second.

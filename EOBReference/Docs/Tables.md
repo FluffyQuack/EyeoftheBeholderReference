@@ -219,3 +219,28 @@ The monsters (08E6), the party's attacks, experience and saving throws (0DE8, 0A
 
 `DirectionFromPoints` (17A6:0314) picks its direction from 16 bytes at `7FBC` by the four bits of where the second cell lies; the
 port keeps them in its code.
+
+### Step 11, magic, the camp and the rest
+
+The spells (0EF3), the camp (overlay 1) and the rest (overlay 6).
+
+| Table | `ds` or address | Size | What |
+|---|---|---:|---|
+| `gSpells` | `1344` | 53 × 13h | the mage spells 1 to 25, then the cleric spells (`gClericSpells`, `151F`, is `gSpells[25]`) and three more: a far name, flags, the apply, hit and end callbacks (far pointers, resolved by the port's handler registry), a sound |
+| `gEffectModes` | `56E7` | 12 × 4 | per mode of a thing in flight, its spell and three bytes copied into the record |
+| `gModeRampIndex`, `gDepthFirstDrawSlot`, `gAnimTable` | `55E6`, `55EF`, `5615` | 9, 38, 3 far pointers | the bursts' templates; `gAnimTable` points into `gDepthFirstDrawSlot`, past its end |
+| the flashes' tables | `5621` to `56E6` | | a member's flash (`5621` to `564A`) and the view's (`564B` to `56E6`): two bits a frame per pass, the shifts and places |
+| `gInFrontRank`, `gBurningHandsShapes`, `gBurningHandsX`, `gBurningHandsY` | `5717`, `571B`, `5721`, `572D` | 4, 6, 6 words, 6 | members 4 and 5 read `gInFrontRank` on into `gBurningHandsShapes` |
+| `gConeOfColdColours`, `gConeOfColdCells` | `5737`, `5763` | 22 words, 4 far pointers | the cone's frames; its cells' deltas are bytes inside the colours' block |
+| `gSpellCells`, `gSpellLabels`, `gBurstFloorY` | `5773`, `5787`, `579B` | 5 × 4, 5 × 8, 4 words | the spell panel's level tabs and their labels |
+| `gMenus` | `628C` | 7 × 5 | the camp's menus: header (a `gCampStrings` message), text window, first button, count, colour |
+| `gMageSpellLevels`, `gClericSpellLevels` | `62AF`, `62C9` | 26, 25 | each spell's level, 0 ending |
+| `gMemberBoxes`, `gMemberBoxColumn`, `gMemberBoxTop` | `62E2`, `62F2`, `62F8` | 2 × 4 words, 6, 6 | the reserve members' boxes, the portraits' places |
+| `gClericSpellsPerLevel`, `gClericWisdomBonus`, `gPaladinSpellsPerLevel`, `gMageSpellsPerLevel` | `62FE`, `6330`, `6358`, `6394` | 50, 40, 60, 55 | the spells allowed at each spell level, by the caster's level (rows of five); the cleric's bonus by wisdom - 12 |
+| `gKeyRemapFrom`, `gKeyRemapTo` | `6457`, `6459` | 2, 2 | the camp menu's Esc (6Eh) made its Exit button |
+| `gButtonDefs` | `208E:0000` | 36 × 9 | the camp menus' buttons: label, box (columns and lines), key word, flags (1 framed, 2 selectable, 4 centred) |
+| `gCampStrings` | `2003:0000` | 1585 | the camp's 60 messages, NUL-separated; 11h to 14h are the preferences' labels, rewritten in place |
+
+The spell-slot screen's arrays (`FD9A` to `FE2B`: `gSpellLevels`, `gLevelSpellLists`, `gSpellsTakenByTab`, `gSpellCopyPairs`) are
+bss, read one through another: `gSpellCopies` (`FDEA`) is `gSpellCopyPairs` a word early and `gSpellsTakenByLevel` (`FDE6`)
+`gSpellsTakenByTab` a byte early.

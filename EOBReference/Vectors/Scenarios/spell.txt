@@ -1,0 +1,23 @@
+ticks:20
+DOWN ticks:5 ENTER ticks:40
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 A ticks:5 ENTER ticks:20 RIGHT ticks:10
+ENTER ticks:15 ENTER ticks:15 DOWN ticks:5 DOWN ticks:5 DOWN ticks:5 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 B ticks:5 ENTER ticks:20 DOWN ticks:10
+ENTER ticks:15 ENTER ticks:15 DOWN ticks:5 DOWN ticks:5 DOWN ticks:5 DOWN ticks:5 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 C ticks:5 ENTER ticks:20 LEFT ticks:10
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 D ticks:5 ENTER ticks:20
+P ticks:200 shot:party
+mouse:304,187 ticks:2 click:304,187 ticks:30 shot:camp
+DOWN ticks:10 shot:camp2
+ENTER ticks:30 shot:memorize
+DOWN ticks:5 ENTER ticks:5 ENTER ticks:5 shot:memorized
+ESC ticks:30 shot:back
+DOWN ticks:5 ENTER ticks:30 shot:pray
+ENTER ticks:5 DOWN ticks:5 ENTER ticks:5 shot:prayed
+ESC ticks:30 UP ticks:5 UP ticks:5 shot:rest
+ENTER ticks:20 shot:resting ticks:12 shot:resting2 ticks:12 shot:resting3 ticks:12 shot:resting4 ticks:150 shot:rested
+DOWN ticks:5 DOWN ticks:5 DOWN ticks:5 DOWN ticks:5 DOWN ticks:5 DOWN ticks:5 ENTER ticks:30 shot:left
+rclick:297,34 ticks:20 shot:panel
+mouse:100,135 ticks:2 click:100,135 ticks:2 shot:cast1 ticks:4 shot:cast2 ticks:6 shot:cast3 ticks:30 shot:cast4
+rclick:297,86 ticks:20 shot:cpanel
+mouse:100,142 ticks:2 click:100,142 ticks:10 shot:target
+mouse:215,20 ticks:2 click:215,20 ticks:30 shot:cured
+quit

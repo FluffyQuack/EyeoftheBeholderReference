@@ -138,6 +138,8 @@ Character generation's (overlay 0) and the rules it rolls with. The names are fa
 | strings | `613D` to `626C` |  | "Your party is complete...", the blank name, the AC, HP and LVL labels, "Select the box...", "Entering game. Please wait.", the three "SELECT" headings, the name's prompt
 | `gRowNodeDefs` | `206B:0000` | 41 × 8 | the buttons' boxes (x in columns, y, width, height) and keys: PLAY 1Ah (P), OK 19h (O), DELETE 21h (D)
 | `gPanelIconRects`, `gPanelIconDefs` | `2080:0000`, `2084:0000` | 15 × 4, 17 × 9 | CHARGENB's 17 buttons: their cells and where they are drawn
+| `gHpBarColours` to `gMemberBlockY` | `5D1C` to `5D51` | 54 | the play screen's member blocks (unit 1547): x by member & 1, y by member >> 1; the portraits at (8, 11), (80, 11), (8, 63) ..., the hands' boxes, the hit points' lines, the blocks' columns on page 2 (1, 10) and on the screen (23, 32) |
+| `gCompassRowHeights`, `gCompassRowTops`, `gDecorateCellRects` | `65C0`, `65C3`, `65C6` | 3, 3, 6 × 4 | DECORATE's compass rows and the teleporter's six cells |
 
 `206B:0000` and the like are far data in EOB.EXE's image: file offset 2800h + 206B0h. `gStatMin` and `gStatMax` (ds:DD04, ds:DC98) are
 six words each, and MODIFY's seventh field (the hit points) reads the word after each, where the dice's limits are kept.

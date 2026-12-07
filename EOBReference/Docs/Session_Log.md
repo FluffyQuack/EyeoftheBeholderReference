@@ -121,3 +121,14 @@ The dated evidence trail of the reference, one entry per session, newest last.
   pointers (+33h of each record) and the item types' padding byte (+0Dh). `gLevelFlags` and `gGameFlags` are 13 longs from ds:FBD4.
 * The `save_load` and `owner_save` drive files (`Vectors/Scenarios/`). `save_load` writes over the save in `Data/EOB/`: the port keeps
   the file it first replaces as `EOBDATA.BAK`.
+
+## 2026-12-07 — the port's step 13
+
+* `src/E_TEXT.ASM` (the AdLib driver) and `src/E1948.ASM` (the PC speaker's) read for the port's `EOB-Sound`. The AdLib driver's
+  segment is the load module's first 64 KB (file offset 2800h of `EOB.EXE` v1.7): its F-number table at 3E4Eh, its command jump table at
+  4F94h (80h → 4271h ... 88h → 4311h), its voice records at 3B93h (ten of 43h bytes); the port runs the interpreter on a copy of it.
+  `ADLIB.DAT`'s map sends game sound 20 (character generation's music) to driver sound 66, a conductor that sets BDh to C0h and the
+  tempo to A8h, starts eight tracks and sets the script flag (03A0h) when it ends, 101.8 s in. 146 of the file's 148 sounds key notes.
+* The PC speaker's game sounds are `PCGAMESN.DAT` (`PCSOUND.DAT` is the intro's); its sound 1 is 110, 220 and 440 Hz from
+  `gNoteTablePc` (ds:88BA). The digitised samples are not played by anything (whitepaper 5.14.5).
+* No scenario was added: the existing ones play with sound, and the framework's `-soundwav:PATH` writes it to a WAV to check unheard.

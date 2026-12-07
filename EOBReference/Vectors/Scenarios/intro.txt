@@ -1,0 +1,11 @@
+ticks:60
+shot:intro_westwood
+SPACE
+ticks:30
+shot:intro_key
+ticks:340
+shot:intro_cards
+ESC
+ticks:200
+shot:intro_skipped
+quit

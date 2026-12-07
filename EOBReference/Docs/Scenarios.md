@@ -9,7 +9,7 @@ loose fidelity (`Clone_Decisions.md` row 2) the comparison is by screenshots and
 
 Written as drive files (`../Vectors/Scenarios/<name>.txt`) when the step that first plays them is reached: the port's drive file and its
 key names exist from step 1, and a scenario's keys can only be checked against a port that reaches its screens. Written so far (2026-12-07, the port's
-step 10): `title`, `new_party`, `walk_level1`, `items` and `fight`. A drive file plays alone, so a scenario that starts from another begins with that one's
+step 14): `title`, `new_party`, `walk_level1`, `items`, `fight`, `spell`, `camp`, `save_load`, `owner_save` and `intro`. A drive file plays alone, so a scenario that starts from another begins with that one's
 commands; the pointer's commands (`mouse:X,Y`, `click:X,Y`, `rclick:X,Y`, in the game's 320 × 200 pixels) came with step 8.
 
 | Scenario | From | What it does | What it checks | Step |
@@ -24,6 +24,7 @@ commands; the pointer's commands (`mouse:X,Y`, `click:X,Y`, `rclick:X,Y`, in the
 | `save_load` | `new_party` | two steps; saved at the camp ("Game saved."), a turn, loaded at the camp (facing as saved), Quit Game | `EOBDATA.SAV` written and read in the original's format; the camp's Game Options | 12 |
 | `stairs` | a saved game on level 1 by the stairs | down to level 2 and back | level loading, the level states | 7, 8 |
 | `owner_save` | the saved game in `Data/EOB/` (the owner's own, or `save_load`'s) | LOAD GAME IN PROGRESS from the title menu; a turn, a step, the camp opened and left | an existing save loads, its faces (OUTTAKE's for the characters who joined) | 12 |
+| `intro` | the start, with `-eobintro` (a driven run skips the intro without it) | the Westwood card; a key (its wait ends, the AND card comes); ESC among the cards; the title menu | the intro's skip rules (whitepaper 5.15.2): a key ends one wait, ESC the rest, the running card finishing first; in the original, the oracle's `intro-skip` session | 14 |
 
 Each check of the plan's *additions change nothing* rule (step 16) plays its scenarios twice, with the Classic view and 0 ms animations
 and with the 3D view and 200 ms ones, and compares the port's state digests at every game tick.

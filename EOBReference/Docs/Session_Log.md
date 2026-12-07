@@ -132,3 +132,12 @@ The dated evidence trail of the reference, one entry per session, newest last.
 * The PC speaker's game sounds are `PCGAMESN.DAT` (`PCSOUND.DAT` is the intro's); its sound 1 is 110, 220 and 440 Hz from
   `gNoteTablePc` (ds:88BA). The digitised samples are not played by anything (whitepaper 5.14.5).
 * No scenario was added: the existing ones play with sound, and the framework's `-soundwav:PATH` writes it to a WAV to check unheard.
+
+## 2026-12-07 — the port's step 14, the intro
+
+* `INTRO.EXE` (v1.7) read for the port's `EOB-Intro`: an MZ header of E00h bytes, DGROUP at paragraph 0E9Fh (file offset F7F0h); the
+  overlay's tables there as `src/IOV0.C` names them (`gWestwoodDelay` 140, `gLogoDelays` 50, 100, 50, 140, `gKingStep` -4, -8, -2, -2, 1, 0,
+  0, 0, the zoom rectangles at 1D04h). Region 0 of its region table (ds:01B4) is `EOB.EXE`'s (0, 0, 40, 200).
+* `SOUND.DAT`'s block is 0x32DB bytes, more than `EOB.EXE`'s loader reads (0x32C8) but within the room its driver segment has (0x352E), and
+  `I_TEXT.ASM`'s three changes from `E_TEXT.ASM` change nothing, so the intro's music runs on the game's driver.
+* The `intro` drive file (`Vectors/Scenarios/`), played with `-eobintro`.

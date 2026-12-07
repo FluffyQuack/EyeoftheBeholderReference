@@ -172,3 +172,9 @@ The original's view (overlay 4) and its data, besides the step 3 rows the viewer
 | `gHitFlashRemap` | `1CD3` | 16 | the colours a monster that is hit flashes in |
 | `gItemThrownShape` | `1D07` | 90 | per item picture and side (going away; coming at +45), its THROWN row, -1 none |
 | `gCellBytes` | `20AB:0000` | 6 × 26 | per teleporter picture, its 13 sparkles' (x, y) |
+| `gViewPosX`, `gViewPosY` | `1D61`, `1D63` | 138 words | the step 3 rows' anchors; the slots past 13's fourth place read on past them, slot 13's centre (index 138) being `gDoorButtonXBias` (`1E75`, 0), so the port reads 180 words |
+| the nodes | `3A62` to `506A` | 94 × 60 | `gNodeTemplate`, then the screens' buttons (`g3A9E` to `g502E`), each with its callback's far pointer at +30 (`RunCampMenu` through overlay 1's stub, `2102:0020`) |
+| `gTable1a` to `gTable5` | `5102`, `506A`, `52DA`, `51D2`, `528E`, `53C6`, `5446`, `5462` | 52, 38, 59, 47, 19, 32, 7, 7 far pointers | the nodes `BuildList1` to `BuildList5` link; the play screen's is `gTable1b` (`gTable1a` with the spell panel's) |
+| `gForceDoorRoll` | `59B0` | 20 words | by strength, the 1d20 that forces a door |
+| `gDoorFirstWallType`, `gDoorButtonIndex` | `59D8`, `59F8` | 32 each | a door's type to its closed type, and to its button's shape |
+| `gOppositeSide` | `547E` | 4 | per direction, the side facing back (`StepIfOpen`) |

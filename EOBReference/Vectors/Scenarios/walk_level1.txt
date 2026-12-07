@@ -1,0 +1,23 @@
+ticks:20 shot:title
+DOWN ticks:5 ENTER ticks:40 shot:chargen
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 A ticks:5 ENTER ticks:20 RIGHT ticks:10
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 B ticks:5 ENTER ticks:20 DOWN ticks:10
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 C ticks:5 ENTER ticks:20 LEFT ticks:10
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 D ticks:5 ENTER ticks:20
+shot:party P ticks:200 shot:play
+UP ticks:10 shot:bump
+RIGHT ticks:10 shot:step-right
+LEFT ticks:10 shot:step-left
+KP9 ticks:10 shot:turn-right
+KP7 ticks:10 shot:turn-left
+DOWN ticks:10 shot:back-blocked
+KP9 ticks:10 UP ticks:10 UP ticks:10 UP ticks:10 UP ticks:10
+KP7 ticks:10 shot:door-far
+UP ticks:10 shot:door
+KP4 ticks:10 shot:lever
+mouse:88,42 ticks:2 click:88,42 ticks:3 shot:lever-pulled
+ticks:40 shot:door-lifted
+KP6 ticks:10 shot:door-open
+UP ticks:10 shot:in-doorway
+UP ticks:10 shot:through
+quit

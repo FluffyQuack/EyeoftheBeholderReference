@@ -1,0 +1,5 @@
+ticks:20 shot:title
+DOWN ticks:5 shot:title-2
+DOWN ticks:5 shot:title-3
+UP ticks:5 UP ticks:5 shot:title-1
+quit

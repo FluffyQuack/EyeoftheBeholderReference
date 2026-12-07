@@ -79,3 +79,11 @@ The dated evidence trail of the reference, one entry per session, newest last.
 * The cell scripts (122E) read for the port's `EOB-Script`: an instruction-length walk written from the handlers decodes the twelve files'
   script areas as whitepaper 5.5.2 and 5.5.6 count them (52,449 bytes, 7,054 instructions, the opcodes' counts), and level 1's stairs
   (cell 2F2h) run as 5.5.5 describes them (`Tables.md` §4, step 7).
+
+## 2026-12-07 — the port's step 8
+
+* Overlay 4's slot drawers, `BlitSpriteDefault`'s shrink (17A6:0FFA) and the level's shape cutting read for the port's `EOB-ViewClassic`;
+  the play screen (0ACD), its button lists (0CF7), the wall handlers (122E) and the effect tick (1414) for `EOB-MapScreen` (`Tables.md` §4,
+  step 8). `gViewPosX`/`gViewPosY`'s readers run past its 138 words into `gDoorButtonXBias` and on.
+* The first scenario drive files (`Vectors/Scenarios/`): `title`, `new_party`, `walk_level1`. Level 1's first door is opened by the lever
+  on 1ADh's south wall, whose script toggles it.

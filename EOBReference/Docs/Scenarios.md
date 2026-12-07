@@ -8,13 +8,15 @@ loose fidelity (`Clone_Decisions.md` row 2) the comparison is by screenshots and
 ## 1. The list (R3, 2026-12-07)
 
 Written as drive files (`../Vectors/Scenarios/<name>.txt`) when the step that first plays them is reached: the port's drive file and its
-key names exist from step 1, and a scenario's keys can only be checked against a port that reaches its screens.
+key names exist from step 1, and a scenario's keys can only be checked against a port that reaches its screens. Written so far (2026-12-07, the port's
+step 8): `title`, `new_party` and `walk_level1`. A drive file plays alone, so a scenario that starts from another begins with that one's
+commands; the pointer's commands (`mouse:X,Y`, `click:X,Y`, `rclick:X,Y`, in the game's 320 × 200 pixels) came with step 8.
 
 | Scenario | From | What it does | What it checks | Step |
 |---|---|---|---|---|
 | `title` | the start | the title picture and the menu, each entry highlighted | the title menu | 6 |
 | `new_party` | `title` | START A NEW PARTY; four characters made with fixed choices (race, class, alignment, portrait, name), rolls kept; PLAY | character generation, the play screen's first frame | 6 |
-| `walk_level1` | `new_party` | on level 1 from the start cell (490, facing north): steps forward, back and sideways, turns both ways, a blocked step into a wall ("You can't go that way."), the first door opened by its button and walked through, a lever pulled | movement, `MoveParty`'s scripts, doors, wall clicks | 8 |
+| `walk_level1` | `new_party` | on level 1 from the start cell (490, facing north): steps forward, back and sideways, turns both ways, a blocked step into a wall ("You can't go that way."), the first door (cell 1AEh) opened by its lever (on the wall at 1ADh, reached from 1CDh) and walked through | movement, `MoveParty`'s scripts, doors, wall clicks | 8 |
 | `items` | `walk_level1` | an item on the floor picked up, put in the inventory, dropped in the cell ahead, thrown, picked up again; the character sheet opened | items, the inventory, throwing | 9 |
 | `fight` | `walk_level1` | the first kobolds met: attacked with both hands of the front rank until they die; a hit taken | monsters, combat, the hit flash | 10 |
 | `spell` | a saved game with a mage and a cleric | a spell memorised at camp, rest, cast (Magic Missile; Cure Light Wounds) | the camp, resting, casting, the spell's animation | 11 |

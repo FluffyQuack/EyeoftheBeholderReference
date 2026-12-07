@@ -48,7 +48,25 @@ the cave-in.
 
 `DOOR.CPS` (one sheet for every level, through the level's palette) holds the eight door styles' leaves at three distances and their
 buttons (whitepaper 5.12.7): portcullises, stone slabs, the beholder-eye door, the demon-face doors, and others. The cut rectangles are
-tables of `LoadDoorShapes` (ovl3:03A2), to be listed in `Tables.md` when the viewer reads them.
+tables of `LoadDoorShapes` (ovl3:03A2), listed in `Tables.md` §4.
+
+What each level loads (its level file's four bytes at +26: style into slot, style into slot) and how `DrawSlotDoor` moves it:
+
+| Levels | Styles (slots 0-2, 3-5) | The door |
+|---|---|---|
+| 1 | 0, none | a riveted leaf rising into the frame (levels 1 to 3 and 12: up 8, 12, 18 pixels a step by distance) |
+| 2, 3 | 0, 1 | the same, and a second kind (types 13 to 22) |
+| 4 to 6 | 2, none | two leaves, the second mirrored, sliding apart 4, 6, 9 a step; the button rides on the second |
+| 7 to 9 | 3, 4 | the spider leaf rising behind a lintel (style 4, drawn first and unclipped) |
+| 10, 11 | 5, 6 | jaws: an upper panel rising 7, 11, 14 a step and a lower one sinking 3/8 of that |
+| 12 | 7, none | the eye door, rising |
+
+Level 1's door of type 13 (two sides) uses slots 3 to 5, which level 1 does not load, so the original draws whatever they hold: empty
+in a new game (`InitGameTables` clears `gDoorShapes`), level 2's second style after a visit there. The port draws no leaf for it. Types 30 and 31 are doors on levels 2 and 5 (defined there
+with flag 8: shown 4 pixels up, a stuck door) and plain walls elsewhere.
+
+The port (step 3) stands the nearest drawing (row 2) in the cell's middle at that distance's scale, cuts it where the original clips it
+and at the cell's sides, floor and ceiling, and paints a button family's button onto the frame's texture where the original draws it.
 
 ## 5. Monsters, items, thrown objects
 

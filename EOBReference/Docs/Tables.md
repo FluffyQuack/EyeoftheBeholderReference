@@ -56,6 +56,15 @@ Filled in as the steps need them: the table, what it is (with the whitepaper's s
 | `gMonsterDrawOrder` | `7001` | 20 | per facing, the order of a cell's five positions (5.12.8) |
 | `gWallXBias` | `70CC` | 36 | per slot, the decorations' x bias (5.12.6) |
 | `gDoorStepBase` | `714E` | 32 | per wall type 0 to 31, its door family's first type (3, 8, 13 or 18 for types 3 to 22; 0 for types 0 to 2 and 23 to 29; **30 and 31 hold themselves**, `1E` and `1F`, in v1.7), so a door's position is `type - gDoorStepBase[type]`, 0 closed to 4 open (5.12.7; `src/EOV4.C:982`) |
+| `gDoorRects` | `6840` | 96 | the eight door styles' leaves on `DOOR.CPS`, three distances each, nearest first: (x in columns, y, width in columns, height) (5.12.7; `LoadDoorShapes`, ovl3:03A2) |
+| `gDoorButtonRects` | `68A0` | 96 | their buttons, the same way |
+| `gDoorButtonPos` | `6900` | 48 | per style and distance, where the button is drawn, (x, y) in the view; the second style a level loads takes the first's (QUIRK ovl3:0597) |
+| `gDoorClipY` | `6F4E` | 31 | rows a door is clipped to, indexed by a level's row plus the distance (`SetRegionColumnExtent`, ovl4:021E) |
+| `gDoorClipTopRow`, `gDoorClipBottomRow` | `6F6D`, `6F79` | 12, 13 | per level (indexed 1 to 12), the top and bottom rows' index; level 12's top reads the bottom table's first byte (28) |
+| `gDoorYLevels1to3` … `gDoorYLevel12` | `70F0` | 22 | a door's y by distance: levels 1-3 (+0, the leaf's foot), 4-6 (+4, its foot), 7-9 (+8, the leaf's top), 10-11 (+12, the upper panel's top; +15, the lower's), 12 (+18, the foot). The port reads the six as one block |
+| `gDoorClipLeftX`/`gDoorClipRightX` | `7106` | 72 | per view slot, (left, right) pixels the sliding leaves (levels 4-6) are clipped to: one interleaved table, as `gViewPosX`/`Y`; slot 13's are 40 and 136 |
+| `gDoorShapeSet` | `716E` | 32 | per wall type, the first of its three door shape slots: 0, or 3 for types 13 to 22 and 31 |
+| `gDoorLiftStep` … `gDoorSplitFrom30` | `718E` | 24 | by distance, how far a door moves a step and the fixed offset of types 30 and 31 (stuck doors): lift (levels 1-3, 7-9, 12), slide (4-6), split (10-11). The port reads the six as one block |
 
 The view's piece list (`BuildViewBlockMap`'s 25 placements, whitepaper 5.12.4) is code, not a table: `View.md` (R2) transcribes it from
 `src/EOV4.C`.

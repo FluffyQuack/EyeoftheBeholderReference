@@ -1,0 +1,17 @@
+ticks:20
+DOWN ticks:5 ENTER ticks:40
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 A ticks:5 ENTER ticks:20 RIGHT ticks:10
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 B ticks:5 ENTER ticks:20 DOWN ticks:10
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 C ticks:5 ENTER ticks:20 LEFT ticks:10
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 D ticks:5 ENTER ticks:20
+P ticks:200 shot:play
+UP ticks:10 KP9 ticks:10 UP ticks:10 UP ticks:10 UP ticks:10 UP ticks:10 KP7 ticks:10 UP ticks:10
+KP4 ticks:10 mouse:88,42 ticks:2 click:88,42 ticks:3 ticks:40 KP6 ticks:10 UP ticks:10 UP ticks:10 shot:map-before
+M ticks:5 shot:map
+click:118,60 ticks:2 hold:SHIFT L ticks:1 release:SHIFT E ticks:1 V ticks:1 E ticks:1 R ticks:1 ENTER ticks:2
+2 ticks:1 hold:0x02 mouse:100,120 ticks:2 mouse:110,124 ticks:2 mouse:120,118 ticks:2 mouse:130,126 ticks:2 mouse:140,120 ticks:2
+release:0x02 ticks:2 mouse:200,150 ticks:2 shot:map-marks
+0x6B ticks:2 0x6B ticks:2 0x6B ticks:2 shot:map-zoom
+PGDN ticks:2 shot:map-level2 PGUP ticks:2
+M ticks:5 shot:map-closed
+quit

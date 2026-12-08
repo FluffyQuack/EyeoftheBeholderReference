@@ -35,8 +35,8 @@ it adds to or corrects the whitepaper.
 | [`../../../Docs/Port-Plan.md`](../../../Docs/Port-Plan.md) | The plan: phase R, the steps |
 | [`../../../Docs/Initial-Findings.md`](../../../Docs/Initial-Findings.md) | The survey the plan rests on |
 | `../eob-decomp/` | The one-time copy of eob-decomp, read and never edited |
-| `../Tools/` | The tools: `decomp_copy.py` (the copy's check), `install_data.py` (the game's files into the port), `tables.py` (the executable's tables), `formats.py` (the formats' vectors; `--extract` every file), `art.py` (the art dumps) |
-| `../Vectors/` | What the tools write and the port's tests read: `decomp/files.csv`, `install/manifest.csv`, `tables/tables.csv`, `formats/files.csv` |
+| `../Tools/` | The tools: `decomp_copy.py` (the copy's check), `install_data.py` (the game's files into the port), `install_segacd.py` (the Sega CD's files and CD audio into the port, `SegaCD.md`), `tables.py` (the executable's tables), `formats.py` (the formats' vectors; `--extract` every file), `art.py` (the art dumps) |
+| `../Vectors/` | What the tools write and the port's tests read: `decomp/files.csv`, `install/manifest.csv`, `segacd/manifest.csv`, `tables/tables.csv`, `formats/files.csv` |
 | `../Work/` | What the tools write from the game's files (dumps, art): git-ignored, never committed |
 
 ## Running the checks

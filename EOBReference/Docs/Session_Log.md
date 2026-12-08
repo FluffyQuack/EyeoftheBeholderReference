@@ -163,3 +163,5 @@ The dated evidence trail of the reference, one entry per session, newest last.
 * `SegaCD.md`: how it differs from DOS. Checked by hand: the music table (4059Eh), the scene-to-voice table (42C78h), the NPC records
   (44428h), the 16 added item records (41840h), level 1's maze inside `L1` (section 6, byte for byte), the IP's copy of `MPROG`
   (FF06C4h), the hidden scene viewer (16ED4h calls the scene player 17024h).
+* `Tools/install_segacd.py` and `Vectors/segacd/manifest.csv` (the port's `SegaCD-Plan.md`, S1): the owner's disc, from its `.cue` or
+  `.chd`, into the port's `final/Data/EOB/SegaCD/`; its 93 files' hashes, the tracks' without their two-second pregaps.

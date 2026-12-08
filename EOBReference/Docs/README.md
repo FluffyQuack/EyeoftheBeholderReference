@@ -24,6 +24,7 @@ it adds to or corrects the whitepaper.
 | [`Art.md`](./Art.md) | What each piece of art is: the `.VMP` rectangles of each wall set, the decorations' entries, the doors, the monsters' shapes, the items; the art questions of the 3D view | R2 done: the wall sets, the floor and ceiling, the decorations; doors and monsters listed, their rectangles when step 3 reads them |
 | [`View.md`](./View.md) | The original view's geometry: each wall piece's screen rectangle at each slot, the floor, item and missile positions; the camera they imply | R2 done |
 | [`Scenarios.md`](./Scenarios.md) | The scenarios (drive files) the port's play checks run | R3: the list; each drive file written at the step that first plays it |
+| [`SegaCD.md`](./SegaCD.md) | How the Sega CD version (1994) differs from the DOS game: music, voices, cutscenes, the map, the controls, saving, the data; its disc and disassembly are in the git-ignored `../SegaCD/` | Done (2026-12-08) |
 | [`Clone_Decisions.md`](./Clone_Decisions.md) | **Not an owner**: every deliberate-deviation question, with the owner's decision | Rows 1–17 decided 2026-12-07 |
 | [`Session_Log.md`](./Session_Log.md) | The dated evidence trail, one entry per session | Current |
 

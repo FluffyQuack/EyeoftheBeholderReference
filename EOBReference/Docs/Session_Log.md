@@ -153,3 +153,13 @@ The dated evidence trail of the reference, one entry per session, newest last.
   level 12's 21Ch, read by hand, runs mode 9 (the ending) on entry when a monster is in 23Ch.
 * GOG's crack (file offset 39C47h) is the `jz` after `FindWordPanel`'s `strcmp`: GOG's game asks the word and takes any answer.
 * The `panels`, `panels_item` and `panels_letter` drive files (`Vectors/Scenarios/`); the first two with `-eobstart:`.
+
+## 2026-12-08 — the Sega CD version
+
+* The owner's Sega CD disc (`EOBReference/SegaCD/`, kept out of git by the submodule's local exclude) extracted with MAME's `chdman`: its
+  37 files, the boot area, the audio tracks as WAV. The IP runs at FF0000h (the boot area from 200h) and copies `MPROG`'s first E700h bytes
+  to FF1000h; the SP runs at 6000h and loads `SPROG` to 8000h. All four disassembled by IDA Pro 9.0 and decompiled by Ghidra 11.4.2
+  (`SegaCD/README.md`).
+* `SegaCD.md`: how it differs from DOS. Checked by hand: the music table (4059Eh), the scene-to-voice table (42C78h), the NPC records
+  (44428h), the 16 added item records (41840h), level 1's maze inside `L1` (section 6, byte for byte), the IP's copy of `MPROG`
+  (FF06C4h), the hidden scene viewer (16ED4h calls the scene player 17024h).

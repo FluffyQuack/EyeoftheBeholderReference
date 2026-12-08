@@ -167,3 +167,4 @@ The dated evidence trail of the reference, one entry per session, newest last.
   `.chd`, into the port's `final/Data/EOB/SegaCD/`; its 93 files' hashes, the tracks' without their two-second pregaps.
 * `Vectors/Scenarios/default_party.txt` (the port's `SegaCD-Plan.md`, S3): START A DEFAULT PARTY from the title menu.
 * `Vectors/Scenarios/map_explorer.txt` (the port's `SegaCD-Plan.md`, S5): the explorer's map opened, written and drawn on.
+* `Tools/segacd_art.py`: the Sega CD's art formats (the decompressor, CREDIT, MAP, VISUAL and its script's 40 opcodes) read and drawn; `SegaCD.md`'s *The art's formats* (the port's `SegaCD-Plan.md`, S6).

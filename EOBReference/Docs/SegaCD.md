@@ -88,14 +88,15 @@ an ambient sound on levels 1–3.
 **VISUAL** is 56 scene slots, numbered 1–38h. [V]
 - **Size:** each slot is 3C000h bytes, except 35h (34000h) and 36h (24000h), from table 42B98h.
 - **Loading:** a scene is loaded to 80000h, the Word RAM.
-- **Script:** each scene runs a script of (length, tick, opcode, arguments) records, through 17260h and the 35 handlers at 42AF4h.
+- **Script:** each scene runs a script of (length, tick, opcode, arguments) records, through 17260h and the 40 handlers (opcodes 0 to
+  27h) at 42AF4h to 42B93h. The format is under *The art's formats* below.
   - **Opcode 24h** seeks the scene's voice track and holds it paused.
   - **Opcode 1Eh** releases it at a scripted tick, so the voice keeps step with the animation.
 - **Filler:** slots 17, 26, 29–31 and 45–52 are copies of scene 3.
 
 | Scene | When | Voice track |
 |---|---|---|
-| 35h | The intro, on starting a new or default party (A6F8h); it also loads scene 36h's data | 9 |
+| 35h, then 36h | The intro, on starting a new or default party (A6F8h): 17024h runs 35h's script after 120 frames and, unless it is skipped, copies 36h's data back from 4B000h to the Word RAM and runs 36h (the cave-in) | 9 |
 | 1–28 (most) | The NPC meetings and the special scenes (below) | 13–37, 55, 56 (table 42C78h) |
 | 32–43 | The six bones NPCs raised by the clerics on level 4: each one's offer to join (20h+2n) and refusal (21h+2n) [I for which is which] | 38–54 |
 | 37h | The ending after the final event (event 9, 27220h) | music 2 |
@@ -109,6 +110,71 @@ an ambient sound on levels 1–3.
 - **DOS's equivalents:**
   - **Intro:** INTRO.EXE, with AdLib music and no voice.
   - **Ending:** a short animation (`EndingAnimation`, panel 9) or the kill of type 21, then the text of `WinnerPanel`.
+
+## The art's formats
+
+`Tools/segacd_art.py` reads all of them and draws CREDIT's screens, MAP's pictures and VISUAL's scenes (a scene's first frame, or its
+frames played from its script) into the git-ignored `Work/segacd/`. [V unless marked]
+
+**The decompressor** (9FCCh, the block, and A1C8h, the decoder), CREDIT's and MAP's; VISUAL is not compressed.
+- A block: a little-endian word (the code's length + 2, never read), the code's length (little-endian), the code.
+- A code's first byte b:
+  - below 80h: a copy from the output, offset = b << 4 | n >> 4 (11 bits, n the next byte), (n & 0Fh) + 2 bytes; zeros while the source
+    lies before the output's start. QUIRK (A2B4h, `lea -$800(a2),a2`): when the count is above the offset, the copy takes `offset` bytes,
+    then the rest from 800h bytes before where it started, which is not an LZ77 overlap; the pictures come out clean with it.
+  - 80h to BFh: (b & 3Fh) + 1 literal bytes.
+  - C0h to FFh: a fill: n = b & 7, or (b & 7) << 8 | the next byte when bit 5 is set; a pattern of ((b >> 3) & 3) + 1 bytes follows,
+    written n + 2 times.
+- CREDIT's 9 screens unpack to 8C00h each and MAP's 13 pictures to 2420h each, their DMA lengths.
+
+**The screen** (MPROG FF1966h, its registers at FF3F44h): plane A at C000h, B at E000h, the window at F000h, planes 64 × 64 cells, H40;
+the sprites at DC00h, the horizontal scroll at D800h. The main CPU's display list (FF5E42h, opcodes 0 to 2Eh) writes name-table rectangles
+(4 by rows, 0Eh by columns, 5 one entry), DMAs (0Ah), palettes (1: a line from MPROG's palette table at FF4E2Ch; 14h: eight palettes from
+the Word RAM into its entries 1Fh to 26h, colour 0 cleared), sprites (13h), scrolls (18h, 19h) and registers (29h, 2Ah). Each palette
+line fades by a level from -8 to +8 added to each 3-bit component (FF209Ch).
+
+**CREDIT** (A9AEh): ten offsets, entries 0 to 8 compressed (9 is 0); a screen is 320 × 224, 1120 tiles row by row DMA'd to tile 1 on a
+name table counting from 1, palette line 0 from the table entry the word at 404B6h + 2n names. A9AEh shows screens 1 to 7 with an
+interlaced slide-in (AE0Ch), then 8, the title card; 0 is never shown.
+
+**MAP** (289B6h, 28BB8h): a picture on a VDP plane, not the graphics ASIC. Twenty offsets:
+- entries 0 and 1, one uncompressed block of 5500h bytes DMA'd to tile 1: three one-tile marker sprites (tiles 1 to 3), then the
+  parchment, 26 × 26 tiles from tile 4 on plane B at cell (3, 0), palette 37h;
+- entry 2 the picture of a map not found, entries 3 to 14 levels 1 to 12: each 17 × 17 tiles (136 × 136 pixels) DMA'd to tile 2A8h, on
+  plane A at cell (5, 6), palette 38h, colour 0 clear over the parchment.
+- A level's cell (x, y) is the picture's pixel (8 + 4x, 8 + 4y), the screen's (48 + 4x, 56 + 4y), as the markers' x * 4 + 30h,
+  y * 4 + 38h. Level 1's picture's open cells match LEVEL1.MAZ's (cell = y * 32 + x). What its coloured dots stand for is [?].
+
+**VISUAL**: slot n's size is the long at 42B94h + 4n (entry 0 is 0), its offset the sum of those before it; 43 scenes differ, the rest
+are copies. A scene starts with four offsets from its start:
+- +0 the palettes (2 to 11 of them; opcode 14h copies eight into the table's entries 1Fh to 26h);
+- +4 the cels, 8 bytes each to a word FFFFh: an offset from +8, the width and the height in tiles;
+- +8 the cels' tiles, row by row (a sprite reads them by columns, as the hardware does);
+- +C the script: records of words (length in bytes, tick, opcode, arguments), a length of 0 ending it. 17260h runs every record whose
+  tick the timer has reached, the timer being SP's word 763Eh counted by the level-2 interrupt, 60 a second [I].
+- At a scene's start (1735Ch, 17024h) lines 0 and 1 take the scene's first two palettes and line 3 MPROG's 1Eh (the subtitles); the
+  window shows from line 144 (184 for 35h and 36h), the subtitle box 38 × 6 tiles from tile 51Ch at row 20 (22 for the intro).
+
+The script's opcodes. A cel is one of the 12h-byte slots at 39ED0h:
+- **00** defines cel i (flag, tile, x, y, and the plane for a name table or the size for a sprite); tile -1 is the previous cel's tile
+  plus its width × height, -2 the previous cel's tile; the flag is written and never read. **01** writes the cel's name table, **02** DMAs
+  its tiles to (tile & 7FFh) × 32, **03**, **04**, **05** the display list's 4, 0Eh and 5 given whole. **06** does nothing.
+- **07** a sprite at the cel's x × 8, y × 8, **08** hides one, **12h** a sprite of a cel's tile at a given x, y, **17h** a sprite given
+  whole, **1Ah** hides all, **1Bh**, **1Ch** move a group of sprites to a place or by a step, **1Dh** changes a sprite's tile and moves it.
+- **09** a Japanese subtitle, **25h** an English one (Shift-JIS; the language flag at 36978h picks).
+- **0A** fades every line in (to 0), **0B** out (to -8), **0C** in, **0D** to white (+8), a step every argument frames, the script held
+  until the fade ends; **11h** fades one line without waiting (line 4 a palette-mixing mode, 5 and 6 flags); **19h** waits for the fades;
+  **0E** puts the scene's palette b in line a; **26h** reloads the palettes from the scene's palette n.
+- **0F**, **10h** the vertical and horizontal scroll of planes A and B: a target, a step and a delay (the VBlank moves it by the step
+  every delay frames; delay 0 jumps, FF1B5Ah).
+- **13h** the main CPU's command 6 (a name table from a list); **14h**, **15h**, **16h** DMA, name tables and sprites for a run of cels;
+  **18h** a cel's name table at a given x, y.
+- **1Eh** starts the voice (BIOS 04h, PAUSEOFF [I]); **24h** seeks the voice, the track the word at 42C78h + 2 × the argument (BIOS 19h,
+  MSC_SEEK1, paused), waits for it and sets the timer to 0; **23h** fades the CD out (BIOS 86h, d1 = 5 [I]).
+- **1Fh** twinkles: five random sprites every five frames (1805Eh). **20h** defines a talking frame (frame, cel, 0 a name table or else a
+  DMA; frame 100 sets the set of sequences), **21h** the mouth's random animation on or off (the sequences at 42CF0h, (frame, hold)
+  pairs, 18126h). **22h** a zoom drawn by the graphics ASIC, 90 frames rendered to 86A00h and DMA'd to VRAM 2AA0h. **27h** a sound
+  effect through 29D9Ah [I].
 
 ## NPC meetings
 

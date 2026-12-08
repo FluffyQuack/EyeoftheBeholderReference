@@ -801,11 +801,11 @@ class ScenePlayer:
         if self.blocked and self.vdp.fades_done():
             self.blocked = False
         ran = False
+        # A fade that waits holds the rest until it ends, those of its own tick too: the main CPU's wait is inside the record's
+        # routine (17D9Eh). The intro's 0Bh at tick 900 fades the picture out before its tick's next records put up the next one
         while not self.blocked and self.pc < len(sc) and sc[self.pc][1] <= self.timer:
-            t = sc[self.pc][1]
-            while self.pc < len(sc) and sc[self.pc][1] == t:
-                self.run_op(sc[self.pc][2], sc[self.pc][3])
-                self.pc += 1
+            self.run_op(sc[self.pc][2], sc[self.pc][3])
+            self.pc += 1
             ran = True
         if self.twinkle:
             self.twinkle_step()

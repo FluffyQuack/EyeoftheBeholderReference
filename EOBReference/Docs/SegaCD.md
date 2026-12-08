@@ -152,7 +152,10 @@ are copies. A scene starts with four offsets from its start:
 - +4 the cels, 8 bytes each to a word FFFFh: an offset from +8, the width and the height in tiles;
 - +8 the cels' tiles, row by row (a sprite reads them by columns, as the hardware does);
 - +C the script: records of words (length in bytes, tick, opcode, arguments), a length of 0 ending it. 17260h runs every record whose
-  tick the timer has reached, the timer being SP's word 763Eh counted by the level-2 interrupt, 60 a second [I].
+  tick the timer has reached, the timer being SP's word 763Eh counted by the level-2 interrupt, 60 a second [I], in order: a fade that
+  waits (0Ah to 0Dh, 19h) holds the records after it, those of its own tick too, until it ends, as the main CPU's wait is inside the
+  record's routine [I]. The intro relies on it: its 0Bh at tick 900 fades the picture out, and the records of the same tick then put up
+  the next picture and its palettes while the screen is black (run in the same frame, the next picture showed through the fade-out).
 - At a scene's start (1735Ch, 17024h) lines 0 and 1 take the scene's first two palettes and line 3 MPROG's 1Eh (the subtitles); the
   window shows from line 144 (184 for 35h and 36h), the subtitle box 38 × 6 tiles from tile 51Ch at row 20 (22 for the intro).
 

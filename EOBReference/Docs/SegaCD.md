@@ -102,7 +102,8 @@ an ambient sound on levels 1–3.
 | 37h | The ending after the final event (event 9, 27220h) | music 2 |
 | 38h | The ending after killing monster type 21, as in DOS (1CF94h) | music 2 |
 
-- **The two endings** end in the "Search results" screen (below) and then the staff credits (2850Ch), which never return. [V]
+- **The two endings** end in the staff credits (2850Ch) and then the "Search results" screen (below), in the order 28F78h calls them
+  (2850Ch's endless loop in Ghidra's output is its removed blocks). [V]
 - **CREDIT** (250 KB, 9 compressed screens) is the logo sequence before the title (A9AEh). No CD track plays during it. [V]
 - **WARNING** (4.6 MB) is named nowhere in the code [V]: padding [I].
 - **A hidden scene viewer:** at the title, Left Right Left Right C C C (codes at 405B8h, read by BC22h) opens 16ED4h, which plays any scene

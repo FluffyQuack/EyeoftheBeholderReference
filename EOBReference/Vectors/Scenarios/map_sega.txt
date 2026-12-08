@@ -1,0 +1,15 @@
+ticks:20 shot:title
+DOWN ticks:5 ENTER ticks:40 shot:chargen
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 A ticks:5 ENTER ticks:20 RIGHT ticks:10
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 B ticks:5 ENTER ticks:20 DOWN ticks:10
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 C ticks:5 ENTER ticks:20 LEFT ticks:10
+ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 ENTER ticks:15 KP5 ticks:15 D ticks:5 ENTER ticks:20
+shot:party P ticks:200 shot:play
+shot:ahead
+UP ticks:10 shot:on-it
+mouse:130,110 ticks:2 click:130,110 ticks:5 shot:taken
+M ticks:5 shot:segamap
+DOWN ticks:2 ENTER ticks:2 shot:segamap-floor2
+UP ticks:2 UP ticks:2 ENTER ticks:2 shot:segamap-exit
+ticks:5 shot:after
+quit

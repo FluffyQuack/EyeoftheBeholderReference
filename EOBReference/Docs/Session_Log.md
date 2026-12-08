@@ -165,3 +165,4 @@ The dated evidence trail of the reference, one entry per session, newest last.
   (FF06C4h), the hidden scene viewer (16ED4h calls the scene player 17024h).
 * `Tools/install_segacd.py` and `Vectors/segacd/manifest.csv` (the port's `SegaCD-Plan.md`, S1): the owner's disc, from its `.cue` or
   `.chd`, into the port's `final/Data/EOB/SegaCD/`; its 93 files' hashes, the tracks' without their two-second pregaps.
+* `Vectors/Scenarios/default_party.txt` (the port's `SegaCD-Plan.md`, S3): START A DEFAULT PARTY from the title menu.

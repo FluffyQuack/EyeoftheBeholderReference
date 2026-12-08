@@ -1,0 +1,4 @@
+ticks:20 shot:title
+DOWN ticks:5 DOWN ticks:5 ENTER ticks:100 shot:play
+I ticks:20 shot:inventory
+quit

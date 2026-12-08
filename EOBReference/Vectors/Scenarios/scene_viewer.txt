@@ -1,0 +1,7 @@
+ticks:20 shot:title
+LEFT ticks:3 RIGHT ticks:3 LEFT ticks:3 RIGHT ticks:3 C ticks:3 C ticks:3 C ticks:10 shot:viewer
+DOWN ticks:3 DOWN ticks:3 RIGHT ticks:5 shot:scene0d
+ENTER ticks:150 shot:playing
+ESC ticks:10 shot:back
+ESC ticks:20 shot:title-again
+quit

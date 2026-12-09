@@ -30,7 +30,7 @@ install and a folder of pristine backups, it prefers the known (pristine) copy o
 |---|---|---|
 | 1.7 (CD) | `f2bb352f…` | the original, recoverable from `EYE.PAK` |
 | **1.7 (GOG and Steam)** | `61a22a94…` | the CD's with **one byte** changed: file offset `0x39C47`, `74`→`EB` (`jz`→`jmp`) in the copy-protection overlay. **The port's base** (`Clone_Decisions.md` row 1) |
-| 1.9.2 (unofficial patch) | `5644c5cb…` | 69 bytes in 18 ranges changed, **all in DGROUP data**: spell-name strings ("M's Acid Arrow" → "Acid Arrow", "…Wnds", "Prot-Evil" hyphens) and static tables at DGROUP+`0x72A9` to `0x7A57` (monster and item stat records); **no code changes**; the copy-protection byte not patched |
+| 1.9.2 (unofficial patch) | `5644c5cb…` | 69 bytes changed against the CD's v1.7 (70 against GOG's), **all in DGROUP data**: seven spell names ("M's Acid Arrow" → "Acid Arrow", "…Wnds", the hyphens) and the nine pool characters (`gCharPool`, DGROUP+`0x72A9` to `0x7A57`); **no code changes**; built on the CD's executable, so the copy-protection byte is the CD's (`74`) and the check is back on over GOG's or Steam's game. Every change: `FanPatch.md` |
 
 The 1.9.2 patch also changes `LEVEL1-4.MAZ` and `LEVEL9.MAZ` ("restored blocked rooms") and `ITEM.DAT`, so `EOBDATA3.PAK`, `4` and `6`
 differ from 1.7's; `EOBDATA1`, `2` and `5` are the same; `START.EXE` says "Version 1.9" (eob-decomp calls it `START1.EXE`). `INTRO.EXE`,

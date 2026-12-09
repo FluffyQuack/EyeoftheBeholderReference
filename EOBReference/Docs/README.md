@@ -25,6 +25,7 @@ it adds to or corrects the whitepaper.
 | [`View.md`](./View.md) | The original view's geometry: each wall piece's screen rectangle at each slot, the floor, item and missile positions; the camera they imply | R2 done |
 | [`Scenarios.md`](./Scenarios.md) | The scenarios (drive files) the port's play checks run | R3: the list; each drive file written at the step that first plays it |
 | [`SegaCD.md`](./SegaCD.md) | How the Sega CD version (1994) differs from the DOS game: music, voices, cutscenes, the map, the controls, saving, the data; its disc and disassembly are in the git-ignored `../SegaCD/` | Done (2026-12-08) |
+| [`FanPatch.md`](./FanPatch.md) | Every change the unofficial patch 1.9.2 makes against v1.7: the executable's strings and pool characters, the mazes of levels 1–4 and 9, `ITEM.DAT`; its regressions; which of it eob-decomp's data carries. Its files are in the git-ignored `../FanPatch/` | Done (2026-12-09) |
 | [`Clone_Decisions.md`](./Clone_Decisions.md) | **Not an owner**: every deliberate-deviation question, with the owner's decision | Rows 1–17 decided 2026-12-07 |
 | [`Session_Log.md`](./Session_Log.md) | The dated evidence trail, one entry per session | Current |
 

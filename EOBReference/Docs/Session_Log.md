@@ -168,3 +168,15 @@ The dated evidence trail of the reference, one entry per session, newest last.
 * `Vectors/Scenarios/default_party.txt` (the port's `SegaCD-Plan.md`, S3): START A DEFAULT PARTY from the title menu.
 * `Vectors/Scenarios/map_explorer.txt` (the port's `SegaCD-Plan.md`, S5): the explorer's map opened, written and drawn on.
 * `Tools/segacd_art.py`: the Sega CD's art formats (the decompressor, CREDIT, MAP, VISUAL and its script's 40 opcodes) read and drawn; `SegaCD.md`'s *The art's formats* (the port's `SegaCD-Plan.md`, S6).
+
+## 2026-12-09 — the fan patch
+
+* **`FanPatch.md`**: the unofficial patch 1.9.2's files (the owner's copy, in the git-ignored `../FanPatch/`) compared with v1.7's.
+  `EOB.EXE`: 70 bytes, all data (seven spell names, six of the nine `gCharPool` characters) and the copy-protection byte, which is the
+  CD's: the patch's executable is built on the CD's and turns the manual check back on over GOG's or Steam's game. `START.EXE`: the
+  version string. The mazes of levels 1, 2, 3, 4 and 9 (level 1's and 3's north-west rooms joined to the level; level 1's and 3's locks
+  had keyholes on a cell with no script); `ITEM.DAT` 448 → 432 records (names, poison potions unidentified, the Stone Gem that level
+  7's portal to level 2 wanted, the Stone Ring's value). Regressions: records 11–16 key 0 (the whitepaper's open question: v1.7 had -2),
+  three items moved into rock (level 12's Skull Key among them), level 9's (11,10) trap script orphaned. The README's "bones left
+  behind" fix is not in the files. eob-decomp's `EOB.EXE` is an earlier 1.9 (1.9.2's characters, v1.7's spell names).
+  `GameLayout.md` §2's 1.9.2 row corrected.
